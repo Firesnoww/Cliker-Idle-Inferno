@@ -2,40 +2,43 @@ using UnityEngine;
 
 /// <summary>
 /// DatosEdificio
-/// 
-/// ScriptableObject que contiene SOLO los datos fijos de diseño de un edificio.
-/// 
+///
+/// ScriptableObject que contiene SOLO los datos fijos de diseÃ±o de un edificio.
+///
 /// Importante:
 /// - Este asset NO guarda progreso del jugador.
-/// - Aquí NO se guarda cantidad comprada.
-/// - Aquí NO se guarda nivel de mejora.
-/// - Aquí NO se guardan estados temporales.
-/// 
+/// - AquÃ­ NO se guarda cantidad comprada.
+/// - AquÃ­ NO se guarda nivel de mejora.
+/// - AquÃ­ NO se guardan estados temporales.
+///
 /// Este archivo define:
 /// - identidad del edificio
 /// - costo base
-/// - producción base
+/// - producciÃ³n base
 /// - crecimiento del costo por compra
-/// - orden general dentro de la progresión del juego
+/// - orden general dentro de la progresiÃ³n del juego
 /// </summary>
 [CreateAssetMenu(fileName = "NuevoEdificio", menuName = "Idle Game/Datos Edificio")]
 public class DatosEdificio : ScriptableObject
 {
     [Header("Identidad")]
-    [Tooltip("ID único del edificio. No debe repetirse.")]
+    [Tooltip("ID Ãºnico del edificio. No debe repetirse: es la clave con la que se guarda su progreso.")]
     public int id;
 
     [Tooltip("Nombre visible del edificio en la interfaz.")]
     public string nombre;
 
-    [Tooltip("Posición del edificio dentro de la progresión general del juego.")]
+    [Tooltip("PosiciÃ³n del edificio dentro de la progresiÃ³n general del juego. Determina el orden de las tarjetas.")]
     public int ordenProgresion;
 
-    [Header("Economía base")]
+    [Tooltip("Icono del edificio. Si se deja vacÃ­o, la tarjeta muestra su imagen por defecto. El nombre visible se puede traducir en Resources/Localizacion/textos.txt con la clave 'edificio.<id>'.")]
+    public Sprite icono;
+
+    [Header("EconomÃ­a base")]
     [Tooltip("Costo base del edificio antes de aplicar crecimiento por cantidad comprada.")]
     public double costoBase;
 
-    [Tooltip("Producción base de UNA unidad de este edificio.")]
+    [Tooltip("ProducciÃ³n base de UNA unidad de este edificio.")]
     public double produccionBase;
 
     [Tooltip("Multiplicador de crecimiento del costo por compra. Ejemplo recomendado: 1.15")]

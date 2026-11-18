@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ce99f76c847f2458b2ff1b125c0b47, type: 3}
+  m_Name: ConfiguracionPrestigio
+  m_EditorClassIdentifier: 
+  agoniaPorPrimeraAlma: 100000000
+  exponente: 0.3
+  bonoProduccionPorAlma: 0.02
+  obolosPorRenacer: 5
+  mejoras:
+  - id: 1
+    nombre: Mejora de prestigio 1
+    icono: {fileID: 0}
+    costoBase: 1
+    multiplicadorCosto: 1.6
+    nivelMaximo: 20
+    efecto:
+      estadistica: 0
+      operacion: 1
+      valor: 1.15
+      objetivoId: 0
+  - id: 2
+    nombre: Mejora de prestigio 2
+    icono: {fileID: 0}
+    costoBase: 5
+    multiplicadorCosto: 6
+    nivelMaximo: 4
+    efecto:
+      estadistica: 13
+      operacion: 2
+      valor: 1
+      objetivoId: 0
+  - id: 3
+    nombre: Mejora de prestigio 3
+    icono: {fileID: 0}
+    costoBase: 2
+    multiplicadorCosto: 1.8
+    nivelMaximo: 10
+    efecto:
+      estadistica: 12
+      operacion: 2
+      valor: 2
+      objetivoId: 0
+  - id: 4
+    nombre: Mejora de prestigio 4
+    icono: {fileID: 0}
+    costoBase: 3
+    multiplicadorCosto: 2
+    nivelMaximo: 10
+    efecto:
+      estadistica: 11
+      operacion: 2
+      valor: 0.05
+      objetivoId: 0
+  - id: 5
+    nombre: Mejora de prestigio 5
+    icono: {fileID: 0}
+    costoBase: 3
+    multiplicadorCosto: 2
+    nivelMaximo: 10
+    efecto:
+      estadistica: 8
+      operacion: 0
+      valor: 0.1
+      objetivoId: 0
+  - id: 6
+    nombre: Mejora de prestigio 6
+    icono: {fileID: 0}
+    costoBase: 4
+    multiplicadorCosto: 2.2
+    nivelMaximo: 10
+    efecto:
+      estadistica: 5
+      operacion: 1
+      valor: 0.98
+      objetivoId: 0
+  - id: 7
+    nombre: Mejora de prestigio 7
+    icono: {fileID: 0}
+    costoBase: 1
+    multiplicadorCosto: 1.7
+    nivelMaximo: 20
+    efecto:
+      estadistica: 2
+      operacion: 0
+      valor: 0.5
+      objetivoId: 0
+  - id: 8
+    nombre: Mejora de prestigio 8
+    icono: {fileID: 0}
+    costoBase: 10
+    multiplicadorCosto: 2
+    nivelMaximo: 20
+    efecto:
+      estadistica: 7
+      operacion: 0
+      valor: 0.05
+      objetivoId: 0

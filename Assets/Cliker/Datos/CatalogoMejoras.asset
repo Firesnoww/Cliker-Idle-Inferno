@@ -1,0 +1,327 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 804be515d64e4e84ebbe55112979e9d0, type: 3}
+  m_Name: CatalogoMejoras
+  m_EditorClassIdentifier: 
+  mejoras:
+  - id: 1
+    nombre: Mejora 1
+    icono: {fileID: 0}
+    costo: 100
+    condicion:
+      metrica: 1
+      objetivoId: 0
+      valor: 50
+    efectos:
+    - estadistica: 2
+      operacion: 1
+      valor: 2
+      objetivoId: 0
+  - id: 2
+    nombre: Mejora 2
+    icono: {fileID: 0}
+    costo: 1000
+    condicion:
+      metrica: 1
+      objetivoId: 0
+      valor: 500
+    efectos:
+    - estadistica: 2
+      operacion: 1
+      valor: 2
+      objetivoId: 0
+  - id: 3
+    nombre: Mejora 3
+    icono: {fileID: 0}
+    costo: 25000
+    condicion:
+      metrica: 1
+      objetivoId: 0
+      valor: 10000
+    efectos:
+    - estadistica: 2
+      operacion: 1
+      valor: 2
+      objetivoId: 0
+  - id: 4
+    nombre: Mejora 4
+    icono: {fileID: 0}
+    costo: 1000000
+    condicion:
+      metrica: 1
+      objetivoId: 0
+      valor: 500000
+    efectos:
+    - estadistica: 2
+      operacion: 1
+      valor: 2
+      objetivoId: 0
+  - id: 5
+    nombre: Mejora 5
+    icono: {fileID: 0}
+    costo: 100000000
+    condicion:
+      metrica: 1
+      objetivoId: 0
+      valor: 50000000
+    efectos:
+    - estadistica: 2
+      operacion: 1
+      valor: 2
+      objetivoId: 0
+  - id: 6
+    nombre: Mejora 6
+    icono: {fileID: 0}
+    costo: 100000000000
+    condicion:
+      metrica: 1
+      objetivoId: 0
+      valor: 50000000000
+    efectos:
+    - estadistica: 2
+      operacion: 1
+      valor: 2
+      objetivoId: 0
+  - id: 11
+    nombre: Mejora 11
+    icono: {fileID: 0}
+    costo: 50000
+    condicion:
+      metrica: 3
+      objetivoId: 0
+      valor: 100
+    efectos:
+    - estadistica: 4
+      operacion: 2
+      valor: 0.01
+      objetivoId: 0
+  - id: 12
+    nombre: Mejora 12
+    icono: {fileID: 0}
+    costo: 5000000
+    condicion:
+      metrica: 3
+      objetivoId: 0
+      valor: 10000
+    efectos:
+    - estadistica: 4
+      operacion: 2
+      valor: 0.01
+      objetivoId: 0
+  - id: 13
+    nombre: Mejora 13
+    icono: {fileID: 0}
+    costo: 5000000000
+    condicion:
+      metrica: 3
+      objetivoId: 0
+      valor: 10000000
+    efectos:
+    - estadistica: 4
+      operacion: 2
+      valor: 0.01
+      objetivoId: 0
+  - id: 14
+    nombre: Mejora 14
+    icono: {fileID: 0}
+    costo: 50000000000000
+    condicion:
+      metrica: 3
+      objetivoId: 0
+      valor: 100000000000
+    efectos:
+    - estadistica: 4
+      operacion: 2
+      valor: 0.02
+      objetivoId: 0
+  - id: 21
+    nombre: Mejora 21
+    icono: {fileID: 0}
+    costo: 5000
+    condicion:
+      metrica: 4
+      objetivoId: 0
+      valor: 25
+    efectos:
+    - estadistica: 0
+      operacion: 1
+      valor: 1.25
+      objetivoId: 0
+  - id: 22
+    nombre: Mejora 22
+    icono: {fileID: 0}
+    costo: 100000
+    condicion:
+      metrica: 4
+      objetivoId: 0
+      valor: 60
+    efectos:
+    - estadistica: 0
+      operacion: 1
+      valor: 1.25
+      objetivoId: 0
+  - id: 23
+    nombre: Mejora 23
+    icono: {fileID: 0}
+    costo: 5000000
+    condicion:
+      metrica: 4
+      objetivoId: 0
+      valor: 120
+    efectos:
+    - estadistica: 0
+      operacion: 1
+      valor: 1.5
+      objetivoId: 0
+  - id: 24
+    nombre: Mejora 24
+    icono: {fileID: 0}
+    costo: 1000000000
+    condicion:
+      metrica: 4
+      objetivoId: 0
+      valor: 200
+    efectos:
+    - estadistica: 0
+      operacion: 1
+      valor: 1.5
+      objetivoId: 0
+  - id: 25
+    nombre: Mejora 25
+    icono: {fileID: 0}
+    costo: 500000000000
+    condicion:
+      metrica: 4
+      objetivoId: 0
+      valor: 300
+    efectos:
+    - estadistica: 0
+      operacion: 1
+      valor: 1.5
+      objetivoId: 0
+  - id: 26
+    nombre: Mejora 26
+    icono: {fileID: 0}
+    costo: 1000000000000000
+    condicion:
+      metrica: 4
+      objetivoId: 0
+      valor: 450
+    efectos:
+    - estadistica: 0
+      operacion: 1
+      valor: 2
+      objetivoId: 0
+  - id: 27
+    nombre: Mejora 27
+    icono: {fileID: 0}
+    costo: 1e+19
+    condicion:
+      metrica: 4
+      objetivoId: 0
+      valor: 650
+    efectos:
+    - estadistica: 0
+      operacion: 1
+      valor: 2
+      objetivoId: 0
+  - id: 28
+    nombre: Mejora 28
+    icono: {fileID: 0}
+    costo: 1e+23
+    condicion:
+      metrica: 4
+      objetivoId: 0
+      valor: 900
+    efectos:
+    - estadistica: 0
+      operacion: 1
+      valor: 2
+      objetivoId: 0
+  - id: 31
+    nombre: Mejora 31
+    icono: {fileID: 0}
+    costo: 200000
+    condicion:
+      metrica: 4
+      objetivoId: 0
+      valor: 80
+    efectos:
+    - estadistica: 5
+      operacion: 1
+      valor: 0.95
+      objetivoId: 0
+  - id: 32
+    nombre: Mejora 32
+    icono: {fileID: 0}
+    costo: 10000000000
+    condicion:
+      metrica: 4
+      objetivoId: 0
+      valor: 250
+    efectos:
+    - estadistica: 5
+      operacion: 1
+      valor: 0.95
+      objetivoId: 0
+  - id: 33
+    nombre: Mejora 33
+    icono: {fileID: 0}
+    costo: 100000000
+    condicion:
+      metrica: 16
+      objetivoId: 0
+      valor: 10
+    efectos:
+    - estadistica: 6
+      operacion: 1
+      valor: 0.9
+      objetivoId: 0
+  - id: 41
+    nombre: Mejora 41
+    icono: {fileID: 0}
+    costo: 1000000
+    condicion:
+      metrica: 11
+      objetivoId: 0
+      valor: 3
+    efectos:
+    - estadistica: 8
+      operacion: 0
+      valor: 0.25
+      objetivoId: 0
+  - id: 42
+    nombre: Mejora 42
+    icono: {fileID: 0}
+    costo: 1000000000
+    condicion:
+      metrica: 11
+      objetivoId: 0
+      valor: 15
+    efectos:
+    - estadistica: 9
+      operacion: 0
+      valor: 0.25
+      objetivoId: 0
+  - id: 43
+    nombre: Mejora 43
+    icono: {fileID: 0}
+    costo: 1000000000000
+    condicion:
+      metrica: 11
+      objetivoId: 0
+      valor: 40
+    efectos:
+    - estadistica: 10
+      operacion: 0
+      valor: 0.5
+      objetivoId: 0

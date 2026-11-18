@@ -1,0 +1,336 @@
+fileFormatVersion: 2
+guid: a192709a9a837d2449e130f0483ee0f4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: isla1_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 1732
+        width: 1488
+        height: 307
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78475e68e54c958409025dbba165f9dd
+      internalID: 1841219463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: isla1_1
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 1827
+        width: 222
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc4d4c9c72ceb764eaa83666a8895fc4
+      internalID: 1435084196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: isla1_2
+      rect:
+        serializedVersion: 2
+        x: 1797
+        y: 1967
+        width: 69
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 319c11894b8dabc4781e8a3fdf038f65
+      internalID: -2113091427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: isla1_3
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 1415
+        width: 1450
+        height: 296
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2fbb793648e8d34ea2d4270ea533ee8
+      internalID: -1819164527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: isla1_4
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 1706
+        width: 350
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1117e9aae9b498644b399a2e039f532e
+      internalID: 2061092103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: isla1_5
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 1132
+        width: 1428
+        height: 260
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b240e117feb70e4cbc2c2582399b7f1
+      internalID: 1696701971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: isla1_6
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 800
+        width: 1451
+        height: 297
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2df45af14ac20ed4a8fb0f86ba0d4ee3
+      internalID: -100684889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: isla1_19
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 684
+        width: 1480
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 338e5e48ae1ebbf41a9bc58f7a65783e
+      internalID: -1115822785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6d9ca062d15ceb34bacbd6e6dbe7d497
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      isla1_0: 1841219463
+      isla1_1: 1435084196
+      isla1_10: 1053327967
+      isla1_11: 1499058558
+      isla1_12: 2092702490
+      isla1_13: -433192986
+      isla1_14: -658940093
+      isla1_15: 991787357
+      isla1_16: -2060141450
+      isla1_17: -1848792490
+      isla1_18: 410015188
+      isla1_19: -1115822785
+      isla1_2: -2113091427
+      isla1_20: -1072108016
+      isla1_21: 1380163589
+      isla1_22: -979867823
+      isla1_23: -707724975
+      isla1_24: 1079317740
+      isla1_25: -850533907
+      isla1_26: 1040962438
+      isla1_27: -454379006
+      isla1_28: 442536553
+      isla1_29: 360717261
+      isla1_3: -1819164527
+      isla1_30: -1349289348
+      isla1_31: 1028981003
+      isla1_32: -1616617526
+      isla1_33: 961126366
+      isla1_34: 1310468935
+      isla1_35: -2066527356
+      isla1_36: -1753211329
+      isla1_37: 1051977303
+      isla1_38: 1119697654
+      isla1_39: 742313361
+      isla1_4: 2061092103
+      isla1_40: -1739532513
+      isla1_41: 1226207622
+      isla1_42: 1337664018
+      isla1_5: 1696701971
+      isla1_6: -100684889
+      isla1_7: 979515237
+      isla1_8: 946363420
+      isla1_9: -1842772821
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

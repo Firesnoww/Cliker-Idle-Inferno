@@ -1,0 +1,329 @@
+# TEXTOS DEL JUEGO
+# Formato:  clave|español|english
+# - Las lineas vacias o que empiezan por # se ignoran.
+# - {0}, {1}... son huecos que rellena el codigo. No los quites.
+# - \n es un salto de linea.
+# - NO uses la barra vertical dentro de un texto: es el separador.
+# Los nombres de edificios, mejoras, logros y aspectos son PROVISIONALES:
+# cambialos aqui libremente, no hace falta tocar codigo ni assets.
+
+# ---------------------------------------------------------------- General
+ui.costo|Costo: {0}|Cost: {0}
+ui.costo_varios|Costo (x{0}): {1}|Cost (x{0}): {1}
+ui.cantidad|Cantidad: {0}|Owned: {0}
+ui.por_unidad|Por unidad: {0}/s|Each: {0}/s
+ui.produccion_total|Producción total: {0}/s|Total output: {0}/s
+ui.comprar|Comprar|Buy
+ui.comprar_por|Comprar · {0}|Buy · {0}
+ui.nivel_de|Nivel {0}/{1}|Level {0}/{1}
+ui.nivel_maximo_alcanzado|Nivel máximo alcanzado|Max level reached
+ui.maximo|MÁXIMO|MAX
+ui.aceptar|Aceptar|OK
+ui.cancelar|Cancelar|Cancel
+ui.max|Máx|Max
+idioma.es|Español|Spanish
+idioma.en|Inglés|English
+
+# ---------------------------------------------------------------- Pestañas y títulos
+pestana.edificios|Edificios|Buildings
+pestana.mejoras|Mejoras|Upgrades
+pestana.infraestructura|Infraestructura|Infrastructure
+pestana.gacha|Gacha|Gacha
+pestana.prestigio|Renacer|Rebirth
+pestana.logros|Logros|Achievements
+pestana.estadisticas|Estadísticas|Stats
+pestana.opciones|Opciones|Options
+titulo.oficina|Oficina|Office
+titulo.mejoras_edificio|Mejoras de edificio|Building upgrades
+titulo.mejoras_generales|Mejoras generales|General upgrades
+titulo.mejoras_obtenidas|Obtenidas|Owned
+titulo.coleccion|Colección de aspectos|Aspect collection
+titulo.mejoras_permanentes|Mejoras permanentes|Permanent upgrades
+titulo.click|PULSA|CLICK
+
+# ---------------------------------------------------------------- HUD
+hud.por_clic|{0} por clic|{0} per click
+hud.almas|Almas: {0}|Souls: {0}
+hud.obolos|Óbolos: {0}|Obols: {0}
+
+# ---------------------------------------------------------------- Mejoras locales e Infraestructura
+mejora_local.nivel|Mejora de producción {0}/{1}|Production upgrade {0}/{1}
+mejora_local.efecto|Efecto: x2|Effect: x2
+mejora_local.requiere|Requiere: {0} edificios|Requires: {0} buildings
+infra.requiere.CantidadTotalEdificios|Requiere {0} edificios en total|Requires {0} buildings in total
+infra.requiere.ProduccionActualPorSegundo|Requiere producir {0}/s|Requires producing {0}/s
+infra.requiere.AgoniaHistorica|Requiere {0} de Agonía generada|Requires {0} Agony generated
+infra.requiere.AgoniaActual|Requiere tener {0} de Agonía|Requires holding {0} Agony
+
+# ---------------------------------------------------------------- Bonificaciones ({0} = cantidad, {1} = edificio)
+est.ProduccionGlobal|Producción global {0}|Global production {0}
+est.ProduccionEdificio|Producción de {1} {0}|{1} production {0}
+est.PoderClick|Poder del clic {0}|Click power {0}
+est.ClickPlano|{0} de Agonía por clic|{0} Agony per click
+est.ClickPorcentajeProduccion|Cada clic da {0} de tu producción por segundo|Each click gives {0} of your output per second
+est.CostoEdificios|Costo de edificios {0}|Building cost {0}
+est.CostoMejoras|Costo de mejoras {0}|Upgrade cost {0}
+est.GananciaAlmas|Almas al renacer {0}|Souls on rebirth {0}
+est.FrecuenciaEventos|Frecuencia de almas errantes {0}|Wandering soul frequency {0}
+est.DuracionEventos|Duración de efectos temporales {0}|Temporary effect duration {0}
+est.RecompensaEventos|Botines de almas errantes {0}|Wandering soul loot {0}
+est.EficienciaOffline|{0} de producción con el juego cerrado|{0} production while the game is closed
+est.HorasOffline|{0} h de tope con el juego cerrado|{0} h cap while the game is closed
+est.RanurasAspectos|{0} ranura de aspecto|{0} aspect slot
+
+# ---------------------------------------------------------------- Condiciones ({0} = valor, {1} = edificio)
+metrica.AgoniaActual|Ten {0} de Agonía a la vez|Hold {0} Agony at once
+metrica.AgoniaHistoricaVida|Genera {0} de Agonía en una vida|Generate {0} Agony in one life
+metrica.AgoniaTodasLasVidas|Genera {0} de Agonía en total|Generate {0} Agony in total
+metrica.ProduccionPorSegundo|Produce {0} de Agonía por segundo|Produce {0} Agony per second
+metrica.CantidadTotalEdificios|Ten {0} edificios en total|Own {0} buildings in total
+metrica.CantidadDeEdificio|Ten {0} de {1}|Own {0} {1}
+metrica.TiposDeEdificio|Ten {0} tipos de edificio distintos|Own {0} different building types
+metrica.ClicsTotales|Haz {0} clics|Click {0} times
+metrica.AgoniaPorClics|Consigue {0} de Agonía a clics|Earn {0} Agony by clicking
+metrica.VecesPrestigio|Renace {0} veces|Be reborn {0} times
+metrica.AlmasTotales|Consigue {0} almas|Earn {0} souls
+metrica.EventosClicados|Atrapa {0} almas errantes|Catch {0} wandering souls
+metrica.TiradasGacha|Haz {0} tiradas de gacha|Make {0} gacha pulls
+metrica.AspectosDistintos|Consigue {0} aspectos distintos|Collect {0} different aspects
+metrica.LogrosObtenidos|Consigue {0} logros|Earn {0} achievements
+metrica.NivelesInfraestructura|Compra {0} niveles de Infraestructura|Buy {0} Infrastructure levels
+metrica.MejorasLocales|Compra {0} mejoras de edificio|Buy {0} building upgrades
+metrica.HorasJugadas|Juega {0} horas|Play for {0} hours
+metrica.MejorasGenerales|Compra {0} mejoras generales|Buy {0} general upgrades
+
+# ---------------------------------------------------------------- Prestigio
+prestigio.resumen|Almas disponibles: {0}\nAlmas totales: {1}  (producción +{2}%)\nVeces renacido: {3}\n\nSi renaces ahora ganas: {4} almas\nSiguiente alma en: {5} de Agonía|Souls available: {0}\nTotal souls: {1}  (production +{2}%)\nTimes reborn: {3}\n\nRebirth now to gain: {4} souls\nNext soul in: {5} Agony
+prestigio.boton_renacer|RENACER  (+{0} almas)|REBIRTH  (+{0} souls)
+prestigio.boton_renacer_bloqueado|Aún no hay almas que ganar|No souls to gain yet
+prestigio.confirmar_titulo|¿Renacer?|Rebirth?
+prestigio.confirmar_mensaje|Perderás la Agonía, los edificios, la Infraestructura y las mejoras de esta vida.\n\nGanarás {0} almas y conservarás almas, mejoras permanentes, aspectos, logros y estadísticas.|You will lose this life's Agony, buildings, Infrastructure and upgrades.\n\nYou will gain {0} souls and keep souls, permanent upgrades, aspects, achievements and stats.
+prestigio.confirmar_aceptar|Renacer|Rebirth
+prestigio.por_nivel|Cada nivel: {0}|Each level: {0}
+prestigio.comprar_por|{0} almas|{0} souls
+
+# ---------------------------------------------------------------- Gacha
+gacha.resumen|Óbolos: {0}     Ranuras: {1}/{2}     Colección: {3}/{4}|Obols: {0}     Slots: {1}/{2}     Collection: {3}/{4}
+gacha.tirar_una|Tirar x1|Pull x1
+gacha.tirar_diez|Tirar x10|Pull x10
+gacha.ayuda|Los óbolos se ganan con logros, almas errantes y al renacer. Solo los aspectos EQUIPADOS dan su efecto.|Obols come from achievements, wandering souls and rebirths. Only EQUIPPED aspects give their effect.
+gacha.equipar|Equipar|Equip
+gacha.quitar|Quitar|Unequip
+gacha.marca_equipado|EQUIPADO|EQUIPPED
+gacha.sin_descubrir|Sin descubrir|Undiscovered
+gacha.nivel_copias|Nv {0}  ·  copias {1}/{2}|Lv {0}  ·  copies {1}/{2}
+gacha.nivel_maximo|Nv {0}  ·  MÁXIMO|Lv {0}  ·  MAX
+gacha.resultado_linea|{0}  ({1})  -  {2}|{0}  ({1})  -  {2}
+gacha.resultado_nuevo|¡NUEVO!|NEW!
+gacha.resultado_sube|sube a nivel {0}|up to level {0}
+gacha.resultado_copia|copia extra|extra copy
+gacha.resultado_devuelto|al máximo: +{0} óbolo|maxed: +{0} obol
+gacha.resultado_vacio|Aquí verás lo que salga en tus tiradas.|Your pull results will show up here.
+rareza.Comun|Común|Common
+rareza.Raro|Raro|Rare
+rareza.Epico|Épico|Epic
+rareza.Legendario|Legendario|Legendary
+pecado.Soberbia|Soberbia|Pride
+pecado.Avaricia|Avaricia|Greed
+pecado.Lujuria|Lujuria|Lust
+pecado.Envidia|Envidia|Envy
+pecado.Gula|Gula|Gluttony
+pecado.Ira|Ira|Wrath
+pecado.Pereza|Pereza|Sloth
+
+# ---------------------------------------------------------------- Eventos (almas errantes)
+evento.Frenesi.aviso|¡Frenesí! Producción x7 durante {0}|Frenzy! Production x7 for {0}
+evento.FuriaDeClics.aviso|¡Furia de clics! Clic x20 durante {0}|Click fury! Click x20 for {0}
+evento.Botin.aviso|¡Botín! +{0} de Agonía|Loot! +{0} Agony
+evento.Obolo.aviso|¡El alma traía óbolos! +{0}|The soul carried obols! +{0}
+evento.Frenesi.activo|Frenesí x7  ·  {0}|Frenzy x7  ·  {0}
+evento.FuriaDeClics.activo|Furia de clics x20  ·  {0}|Click fury x20  ·  {0}
+evento.Botin.activo|Botín|Loot
+evento.Obolo.activo|Óbolos|Obols
+
+# ---------------------------------------------------------------- Logros, avisos y ausencia
+logros.resumen|Logros: {0}/{1}     Bono de producción: +{2}%|Achievements: {0}/{1}     Production bonus: +{2}%
+logros.conseguido|CONSEGUIDO|EARNED
+aviso.logro|Logro conseguido: {0}|Achievement earned: {0}
+aviso.renacer|Has renacido. +{0} almas|You were reborn. +{0} souls
+aviso.guardado|Partida guardada|Game saved
+aviso.guardado_error|No se pudo guardar la partida|The game could not be saved
+offline.titulo|Mientras no estabas...|While you were away...
+offline.mensaje|Estuviste fuera {0}.\n\nTus edificios produjeron {1} de Agonía.|You were away for {0}.\n\nYour buildings produced {1} Agony.
+offline.aviso_corto|Mientras no estabas: +{0} de Agonía|While you were away: +{0} Agony
+
+# ---------------------------------------------------------------- Estadísticas
+stats.agonia_vida|Agonía generada en esta vida: {0}|Agony generated this life: {0}
+stats.agonia_total|Agonía generada en total: {0}|Agony generated in total: {0}
+stats.produccion|Producción por segundo: {0}|Output per second: {0}
+stats.mejor_produccion|Mejor producción alcanzada: {0}/s|Best output reached: {0}/s
+stats.por_clic|Agonía por clic: {0}|Agony per click: {0}
+stats.multiplicador|Multiplicador global: x{0}|Global multiplier: x{0}
+stats.edificios|Edificios: {0}|Buildings: {0}
+stats.clics|Clics: {0}|Clicks: {0}
+stats.agonia_clics|Agonía ganada a clics: {0}|Agony earned by clicking: {0}
+stats.eventos|Almas errantes atrapadas: {0}|Wandering souls caught: {0}
+stats.tiempo|Tiempo jugado: {0}|Time played: {0}
+stats.mejoras|Mejoras generales compradas: {0}|General upgrades bought: {0}
+stats.renacimientos|Veces renacido: {0}|Times reborn: {0}
+stats.almas|Almas totales: {0}|Total souls: {0}
+stats.tiradas|Tiradas de gacha: {0}|Gacha pulls: {0}
+stats.aspectos|Aspectos distintos: {0}|Different aspects: {0}
+stats.logros|Logros: {0}|Achievements: {0}
+stats.offline|Con el juego cerrado: {0}% de producción, hasta {1} h|While closed: {0}% output, up to {1} h
+
+# ---------------------------------------------------------------- Opciones
+opciones.volumen_maestro|Volumen general|Master volume
+opciones.volumen_efectos|Efectos|Sound effects
+opciones.volumen_musica|Música|Music
+opciones.pantalla_completa|Pantalla completa|Fullscreen
+opciones.notacion|Notación científica|Scientific notation
+opciones.idioma|Idioma: {0}|Language: {0}
+opciones.guardar|Guardar ahora|Save now
+opciones.borrar|Borrar partida|Delete save
+opciones.salir|Salir del juego|Quit game
+opciones.borrar_titulo|¿Borrar la partida?|Delete your save?
+opciones.borrar_mensaje|Se perderá TODO el progreso: Agonía, edificios, almas, aspectos, logros y estadísticas.\n\nNo se puede deshacer.|ALL progress will be lost: Agony, buildings, souls, aspects, achievements and stats.\n\nThis cannot be undone.
+opciones.borrar_aceptar|Borrar todo|Delete everything
+
+# ---------------------------------------------------------------- Edificios (nombres PROVISIONALES)
+edificio.1|Diablillo|Imp
+edificio.2|Caldero|Cauldron
+edificio.3|Potro de tortura|Torture rack
+edificio.4|Foso de brea|Tar pit
+edificio.5|Mazmorra|Dungeon
+edificio.6|Fragua infernal|Hellforge
+edificio.7|Río de lava|Lava river
+edificio.8|Tribunal de condenados|Court of the damned
+edificio.9|Pantano de lamentos|Swamp of wails
+edificio.10|Torre de huesos|Bone tower
+edificio.11|Bosque de espinas|Thorn forest
+edificio.12|Ciudad de ceniza|City of ash
+edificio.13|Catedral invertida|Inverted cathedral
+edificio.14|Mar de sangre|Sea of blood
+edificio.15|Legión demoníaca|Demon legion
+edificio.16|Círculo helado|Frozen circle
+edificio.17|Fábrica de pesadillas|Nightmare factory
+edificio.18|Grieta del abismo|Abyssal rift
+edificio.19|Trono de pecados|Throne of sins
+edificio.20|Devorador de mundos|World eater
+edificio.21|Corazón del Inferno|Heart of the Inferno
+
+# ---------------------------------------------------------------- Infraestructura
+infraestructura.1|Calles|Streets
+infraestructura.2|Logística|Logistics
+infraestructura.3|Transporte|Transport
+infraestructura.4|Capacidad Operativa|Operating Capacity
+infraestructura.5|Expansión|Expansion
+
+# ---------------------------------------------------------------- Mejoras generales (nombres PROVISIONALES)
+mejora.1|Garras afiladas|Sharpened claws
+mejora.2|Tridente oxidado|Rusty trident
+mejora.3|Látigo de fuego|Fire whip
+mejora.4|Mano del verdugo|Executioner's hand
+mejora.5|Puño del tirano|Tyrant's fist
+mejora.6|Toque del abismo|Touch of the abyss
+mejora.11|Eco del dolor I|Echo of pain I
+mejora.12|Eco del dolor II|Echo of pain II
+mejora.13|Eco del dolor III|Echo of pain III
+mejora.14|Eco del dolor IV|Echo of pain IV
+mejora.21|Capataces crueles|Cruel overseers
+mejora.22|Turnos eternos|Eternal shifts
+mejora.23|Cadenas reforzadas|Reinforced chains
+mejora.24|Contratos de sangre|Blood contracts
+mejora.25|Burocracia infernal|Infernal bureaucracy
+mejora.26|Pacto de los siete|Pact of the seven
+mejora.27|Eclipse perpetuo|Perpetual eclipse
+mejora.28|Voluntad del Inferno|Will of the Inferno
+mejora.31|Regateo demoníaco|Demonic haggling
+mejora.32|Mano de obra esclava|Slave labour
+mejora.33|Saldos del averno|Underworld bargains
+mejora.41|Faroles de almas|Soul lanterns
+mejora.42|Cebo espiritual|Spirit bait
+mejora.43|Cosecha generosa|Generous harvest
+
+# ---------------------------------------------------------------- Mejoras de prestigio (nombres PROVISIONALES)
+prestigio.1|Memoria del condenado|Memory of the damned
+prestigio.2|Ranura de aspecto|Aspect slot
+prestigio.3|Vigilia eterna|Eternal vigil
+prestigio.4|Sueño profundo|Deep slumber
+prestigio.5|Llamada de las almas|Call of souls
+prestigio.6|Diezmo infernal|Infernal tithe
+prestigio.7|Dedos de acero|Fingers of steel
+prestigio.8|Cosecha de almas|Soul harvest
+
+# ---------------------------------------------------------------- Aspectos del gacha (nombres PROVISIONALES)
+aspecto.1|Espejo roto|Broken mirror
+aspecto.2|Corona de latón|Brass crown
+aspecto.3|Cetro del altivo|Sceptre of the haughty
+aspecto.4|Trono de Lucifer|Lucifer's throne
+aspecto.11|Bolsa agujereada|Leaky purse
+aspecto.12|Cofre de usurero|Usurer's chest
+aspecto.13|Balanza trucada|Rigged scales
+aspecto.14|Tesoro de Mammón|Mammon's hoard
+aspecto.21|Perfume barato|Cheap perfume
+aspecto.22|Velo carmesí|Crimson veil
+aspecto.23|Manzana prohibida|Forbidden apple
+aspecto.24|Beso de Asmodeo|Asmodeus' kiss
+aspecto.31|Mirada de reojo|Sideways glance
+aspecto.32|Ojo verde|Green eye
+aspecto.33|Sombra ajena|Borrowed shadow
+aspecto.34|Serpiente de Leviatán|Leviathan's serpent
+aspecto.41|Hueso roído|Gnawed bone
+aspecto.42|Cuerno de la abundancia|Horn of plenty
+aspecto.43|Banquete sin fin|Endless feast
+aspecto.44|Fauces de Belcebú|Beelzebub's maw
+aspecto.51|Puño cerrado|Clenched fist
+aspecto.52|Hacha mellada|Notched axe
+aspecto.53|Grito de guerra|War cry
+aspecto.54|Furia de Satán|Satan's fury
+aspecto.61|Almohada raída|Threadbare pillow
+aspecto.62|Reloj parado|Stopped clock
+aspecto.63|Hamaca del holgazán|Idler's hammock
+aspecto.64|Letargo de Belfegor|Belphegor's torpor
+
+# ---------------------------------------------------------------- Logros (nombres PROVISIONALES)
+logro.1|Primer lamento|First wail
+logro.2|Coro de gritos|Chorus of screams
+logro.3|Sinfonía del dolor|Symphony of pain
+logro.4|Océano de agonía|Ocean of agony
+logro.5|Sufrimiento industrial|Industrial suffering
+logro.6|Tormento cósmico|Cosmic torment
+logro.7|Dolor inconcebible|Inconceivable pain
+logro.8|El fin del dolor|The end of pain
+logro.11|Goteo|Trickle
+logro.12|Arroyo|Stream
+logro.13|Torrente|Torrent
+logro.14|Diluvio|Deluge
+logro.15|Cataclismo|Cataclysm
+logro.21|Primer ladrillo|First brick
+logro.22|Barrio maldito|Cursed quarter
+logro.23|Ciudad condenada|Doomed city
+logro.24|Metrópolis infernal|Infernal metropolis
+logro.25|Imperio del averno|Underworld empire
+logro.26|Sin espacio libre|No room left
+logro.31|Variedad de castigos|Variety of punishments
+logro.32|Catálogo de torturas|Catalogue of tortures
+logro.33|Arquitecto del Inferno|Architect of the Inferno
+logro.41|Dedo inquieto|Restless finger
+logro.42|Mano firme|Steady hand
+logro.43|Tendinitis eterna|Eternal tendinitis
+logro.44|Clic legendario|Legendary click
+logro.51|Cazador de almas|Soul hunter
+logro.52|Segador|Reaper
+logro.53|Pastor de espectros|Shepherd of spectres
+logro.61|Segunda oportunidad|Second chance
+logro.62|Ciclo vicioso|Vicious cycle
+logro.63|Rueda del samsara|Wheel of samsara
+logro.64|Coleccionista de almas|Soul collector
+logro.65|Señor de las almas|Lord of souls
+logro.71|Primera tirada|First pull
+logro.72|Ludópata|Compulsive gambler
+logro.73|Siete pecados|Seven sins
+logro.74|Colección completa|Full collection
+logro.81|Mejorando lo presente|Room for improvement
+logro.82|Obras públicas|Public works
+logro.83|Perfeccionista|Perfectionist
+logro.91|Una hora en el infierno|An hour in hell
+logro.92|Residente permanente|Permanent resident
+logro.93|Condena perpetua|Life sentence

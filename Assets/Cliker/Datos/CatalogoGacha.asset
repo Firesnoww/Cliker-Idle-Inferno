@@ -1,0 +1,331 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 340812229be247c4ba9917583362c2e2, type: 3}
+  m_Name: CatalogoGacha
+  m_EditorClassIdentifier: 
+  costoTirada: 1
+  probabilidades:
+  - 0.6
+  - 0.28
+  - 0.1
+  - 0.02
+  garantiaEpico: 10
+  garantiaLegendario: 60
+  copiasPorNivel: 0100000002000000040000000800000010000000
+  escalaPorNivel: 0.5
+  obolosPorCopiaSobrante: 1
+  ranurasBase: 3
+  aspectos:
+  - id: 1
+    nombre: Aspecto 1
+    pecado: 0
+    rareza: 0
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 7
+      operacion: 0
+      valor: 0.05
+      objetivoId: 0
+  - id: 2
+    nombre: Aspecto 2
+    pecado: 0
+    rareza: 1
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 7
+      operacion: 0
+      valor: 0.1
+      objetivoId: 0
+  - id: 3
+    nombre: Aspecto 3
+    pecado: 0
+    rareza: 2
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 7
+      operacion: 0
+      valor: 0.2
+      objetivoId: 0
+  - id: 4
+    nombre: Aspecto 4
+    pecado: 0
+    rareza: 3
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 7
+      operacion: 0
+      valor: 0.4
+      objetivoId: 0
+  - id: 11
+    nombre: Aspecto 11
+    pecado: 1
+    rareza: 0
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 5
+      operacion: 1
+      valor: 0.98
+      objetivoId: 0
+  - id: 12
+    nombre: Aspecto 12
+    pecado: 1
+    rareza: 1
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 5
+      operacion: 1
+      valor: 0.96
+      objetivoId: 0
+  - id: 13
+    nombre: Aspecto 13
+    pecado: 1
+    rareza: 2
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 5
+      operacion: 1
+      valor: 0.93
+      objetivoId: 0
+  - id: 14
+    nombre: Aspecto 14
+    pecado: 1
+    rareza: 3
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 5
+      operacion: 1
+      valor: 0.88
+      objetivoId: 0
+  - id: 21
+    nombre: Aspecto 21
+    pecado: 2
+    rareza: 0
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 9
+      operacion: 0
+      valor: 0.1
+      objetivoId: 0
+  - id: 22
+    nombre: Aspecto 22
+    pecado: 2
+    rareza: 1
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 9
+      operacion: 0
+      valor: 0.2
+      objetivoId: 0
+  - id: 23
+    nombre: Aspecto 23
+    pecado: 2
+    rareza: 2
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 9
+      operacion: 0
+      valor: 0.35
+      objetivoId: 0
+  - id: 24
+    nombre: Aspecto 24
+    pecado: 2
+    rareza: 3
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 9
+      operacion: 0
+      valor: 0.6
+      objetivoId: 0
+    - estadistica: 10
+      operacion: 0
+      valor: 0.5
+      objetivoId: 0
+  - id: 31
+    nombre: Aspecto 31
+    pecado: 3
+    rareza: 0
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 8
+      operacion: 0
+      valor: 0.1
+      objetivoId: 0
+  - id: 32
+    nombre: Aspecto 32
+    pecado: 3
+    rareza: 1
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 8
+      operacion: 0
+      valor: 0.2
+      objetivoId: 0
+  - id: 33
+    nombre: Aspecto 33
+    pecado: 3
+    rareza: 2
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 8
+      operacion: 0
+      valor: 0.35
+      objetivoId: 0
+  - id: 34
+    nombre: Aspecto 34
+    pecado: 3
+    rareza: 3
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 8
+      operacion: 0
+      valor: 0.6
+      objetivoId: 0
+  - id: 41
+    nombre: Aspecto 41
+    pecado: 4
+    rareza: 0
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 0
+      operacion: 1
+      valor: 1.1
+      objetivoId: 0
+  - id: 42
+    nombre: Aspecto 42
+    pecado: 4
+    rareza: 1
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 0
+      operacion: 1
+      valor: 1.25
+      objetivoId: 0
+  - id: 43
+    nombre: Aspecto 43
+    pecado: 4
+    rareza: 2
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 0
+      operacion: 1
+      valor: 1.5
+      objetivoId: 0
+  - id: 44
+    nombre: Aspecto 44
+    pecado: 4
+    rareza: 3
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 0
+      operacion: 1
+      valor: 2
+      objetivoId: 0
+  - id: 51
+    nombre: Aspecto 51
+    pecado: 5
+    rareza: 0
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 2
+      operacion: 1
+      valor: 1.5
+      objetivoId: 0
+  - id: 52
+    nombre: Aspecto 52
+    pecado: 5
+    rareza: 1
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 2
+      operacion: 1
+      valor: 2
+      objetivoId: 0
+  - id: 53
+    nombre: Aspecto 53
+    pecado: 5
+    rareza: 2
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 2
+      operacion: 1
+      valor: 3
+      objetivoId: 0
+  - id: 54
+    nombre: Aspecto 54
+    pecado: 5
+    rareza: 3
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 2
+      operacion: 1
+      valor: 5
+      objetivoId: 0
+    - estadistica: 4
+      operacion: 2
+      valor: 0.01
+      objetivoId: 0
+  - id: 61
+    nombre: Aspecto 61
+    pecado: 6
+    rareza: 0
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 11
+      operacion: 2
+      valor: 0.05
+      objetivoId: 0
+    - estadistica: 12
+      operacion: 2
+      valor: 1
+      objetivoId: 0
+  - id: 62
+    nombre: Aspecto 62
+    pecado: 6
+    rareza: 1
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 11
+      operacion: 2
+      valor: 0.1
+      objetivoId: 0
+    - estadistica: 12
+      operacion: 2
+      valor: 2
+      objetivoId: 0
+  - id: 63
+    nombre: Aspecto 63
+    pecado: 6
+    rareza: 2
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 11
+      operacion: 2
+      valor: 0.15
+      objetivoId: 0
+    - estadistica: 12
+      operacion: 2
+      valor: 4
+      objetivoId: 0
+  - id: 64
+    nombre: Aspecto 64
+    pecado: 6
+    rareza: 3
+    icono: {fileID: 0}
+    efectos:
+    - estadistica: 11
+      operacion: 2
+      valor: 0.25
+      objetivoId: 0
+    - estadistica: 12
+      operacion: 2
+      valor: 8
+      objetivoId: 0

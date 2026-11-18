@@ -16,5 +16,5 @@ MonoBehaviour:
   nombre: Edificio_10
   ordenProgresion: 10
   costoBase: 6500000000
-  produccionBase: 320000
+  produccionBase: 120000
   multiplicadorCosto: 1.15

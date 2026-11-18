@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Edificio 01
   m_EditorClassIdentifier: 
   id: 1
-  nombre: Edificio 01
+  nombre: Edificio_01
   ordenProgresion: 1
   costoBase: 10
   produccionBase: 1
