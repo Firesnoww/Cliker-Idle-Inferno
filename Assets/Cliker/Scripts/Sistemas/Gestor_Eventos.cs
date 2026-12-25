@@ -294,7 +294,7 @@ public class Gestor_Eventos : MonoBehaviour, IFuenteModificadores
                 double porProduccion = contexto.Economia.ProduccionTotalPorSegundo * segundosDeProduccion;
 
                 cantidad = Math.Max(botinMinimo, Math.Min(porBanco, porProduccion)) * mods.Multiplicador(Estadistica.RecompensaEventos);
-                contexto.Economia.AgregarAgonia(cantidad);
+                contexto.Economia.AgregarAgonia(cantidad, CategoriaFinanzas.Eventos);
                 break;
         }
 

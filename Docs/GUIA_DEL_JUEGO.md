@@ -4,6 +4,33 @@
 
 Resumen de qué hay, dónde está cada cosa y cómo cambiarla sin tocar código.
 
+> **Cambio de dirección (2026-12-25).** El juego pasa de idle clásico a roguelite de gestión. El diseño completo y el plan están en `Docs/DISENO_MAESTRO.md`. Lo que sigue en esta guía describe la base técnica, que se mantiene; las partes sobre gacha, prestigio y progreso con el juego cerrado corresponden al idle clásico, guardado en la etiqueta de git `idle-clasico`.
+
+## 0. El prototipo del roguelite (fase 1)
+
+**Cómo se juega ahora:**
+
+1. Haces clic y compras edificios, como antes. Cada edificio cuesta mantenimiento.
+2. El tiempo se divide en ciclos. Al cerrar cada uno se paga el **Tributo**, que sube ciclo a ciclo.
+3. En la pestaña **Finanzas** ves reservas, ingresos, gastos, neto, Tributo próximo y si te alcanzará para pagarlo. Ahí también suspendes o vendes edificios, pides crédito y pagas deuda.
+4. Cuando tienes edificios y Agonía suficientes, te **expandes** al siguiente Círculo: abre edificios nuevos y la tasa del Tributo vuelve a empezar.
+5. Si la deuda supera tu límite de crédito, recibes un **aviso de quiebra** con la partida en pausa. Si en el siguiente cierre sigue así, es **bancarrota**.
+6. Al terminar (bancarrota, abdicación o conquista del último Círculo) recibes **Legado** y empiezas una administración nueva.
+
+La Oficina muestra siempre el Círculo, el ciclo, el tiempo hasta el cierre, el Tributo próximo y el neto. El botón **Pausa** detiene el tiempo. Con el juego cerrado la partida no avanza.
+
+**Dónde cambiar las reglas de la partida (sin código):** `Assets/Cliker/Datos/ConfiguracionPartida.asset`. Ahí están la duración del ciclo, el ritmo de producción, el mantenimiento, el crédito, los Círculos y el Legado. Todos los valores son provisionales.
+
+**Para probar números antes de llevarlos a Unity:**
+
+```
+python Tools/simular_partida.py ritmo=3 acel=1.9 ciclo=120 crecimiento=1.12 bot=eficiente
+```
+
+Los otros jugadores automáticos son `bot=pasivo` y `bot=sin_expandir`; ambos deben acabar en bancarrota.
+
+**Piezas nuevas de interfaz:** la zona `Zona_Finanzas` de la escena y el prefab `Fila_Activo` (cada edificio en la lista de finanzas). Como el resto, usan formas planas para que las sustituyas por tu arte.
+
 ## 1. Cómo abrir y jugar
 
 - Escena del juego: `Assets/Cliker/Escenas/Juego.unity` (es la primera de la build).

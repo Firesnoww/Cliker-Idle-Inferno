@@ -327,3 +327,69 @@ logro.83|Perfeccionista|Perfectionist
 logro.91|Una hora en el infierno|An hour in hell
 logro.92|Residente permanente|Permanent resident
 logro.93|Condena perpetua|Life sentence
+# ---------------------------------------------------------------- Partida (roguelite)
+pestana.finanzas|Finanzas|Finances
+titulo.activos|Tus edificios|Your buildings
+finanzas.reservas|Reservas: {0}|Reserves: {0}
+finanzas.produccion|Producción: +{0}/s|Output: +{0}/s
+finanzas.mantenimiento|Mantenimiento: -{0}/s ({1} de la producción)|Upkeep: -{0}/s ({1} of output)
+finanzas.intereses|Intereses: -{0}/s|Interest: -{0}/s
+finanzas.neto|Neto: +{0}/s|Net: +{0}/s
+finanzas.neto_negativo|Neto: -{0}/s|Net: -{0}/s
+finanzas.circulo_ciclo|Círculo {0} de {1} · Ciclo {2}|Circle {0} of {1} · Cycle {2}
+finanzas.cierre_en|Cierre del ciclo en {0}|Cycle closes in {0}
+finanzas.tributo|Tributo próximo: {0} ({1} de tu producción máxima por ciclo)|Next Tribute: {0} ({1} of your peak output per cycle)
+finanzas.proyeccion_ok|Tras pagarlo te quedarán {0}|After paying it you will keep {0}
+finanzas.proyeccion_mal|No alcanza: faltarán {0}, que pasarán a deuda|Not enough: {0} short, which will become debt
+finanzas.deuda|Deuda: {0} · Límite de crédito: {1}|Debt: {0} · Credit limit: {1}
+finanzas.aviso_quiebra|AVISO DE QUIEBRA: si la deuda sigue por encima del límite en el próximo cierre, es bancarrota.|BANKRUPTCY WARNING: if debt is still above the limit at the next close, you go bankrupt.
+finanzas.legado|Legado acumulado: {0}|Legacy earned: {0}
+finanzas.ultimo_ciclo|Último ciclo cerrado|Last closed cycle
+finanzas.sin_ciclo_cerrado|Todavía no ha cerrado ningún ciclo.|No cycle has closed yet.
+finanzas.categoria.Produccion|Producción|Output
+finanzas.categoria.Clic|Clics|Clicks
+finanzas.categoria.Eventos|Almas errantes|Wandering souls
+finanzas.categoria.VentaDeActivos|Venta de edificios|Buildings sold
+finanzas.categoria.Credito|Crédito recibido|Credit drawn
+finanzas.categoria.OtrosIngresos|Otros ingresos|Other income
+finanzas.categoria.Compras|Compras|Purchases
+finanzas.categoria.Mantenimiento|Mantenimiento|Upkeep
+finanzas.categoria.Tributo|Tributo|Tribute
+finanzas.categoria.Intereses|Intereses|Interest
+finanzas.categoria.PagoDeDeuda|Pago de deuda|Debt repaid
+finanzas.categoria.Expansion|Expansión|Expansion
+finanzas.categoria.OtrosGastos|Otros gastos|Other expenses
+finanzas.pedir_prestamo|Pedir préstamo · {0}|Borrow · {0}
+finanzas.amortizar|Pagar deuda|Repay debt
+finanzas.expandir|Expandir · {0} ({1}/{2} edificios)|Expand · {0} ({1}/{2} buildings)
+finanzas.conquistar|Conquistar · {0} ({1}/{2} edificios)|Conquer · {0} ({1}/{2} buildings)
+finanzas.abdicar|Abdicar|Abdicate
+finanzas.expandir_titulo|¿Expandirte al siguiente Círculo?|Expand to the next Circle?
+finanzas.expandir_mensaje|Costará {0}.\n\nTendrás edificios nuevos y la tasa del Tributo volverá a empezar, pero desde un punto más alto.|It will cost {0}.\n\nYou get new buildings and the Tribute rate starts over, from a higher point.
+finanzas.conquistar_titulo|¿Conquistar el infierno?|Conquer Hell?
+finanzas.conquistar_mensaje|Costará {0}.\n\nEs el final de esta administración: victoria.|It will cost {0}.\n\nThis ends this administration: victory.
+finanzas.abdicar_titulo|¿Abdicar?|Abdicate?
+finanzas.abdicar_mensaje|Esta administración termina ahora. Conservas el Legado de los hitos que ya alcanzaste.|This administration ends now. You keep the Legacy from the milestones already reached.
+finanzas.fila_suspendido|SUSPENDIDO · Mantenimiento {0}/s|SUSPENDED · Upkeep {0}/s
+finanzas.fila_detalle|Produce {0}/s · Mant. {1}/s · Neto {2}/s|Makes {0}/s · Upkeep {1}/s · Net {2}/s
+finanzas.suspender|Suspender|Suspend
+finanzas.reanudar|Reanudar|Resume
+finanzas.vender_una|Vender 1 · +{0}|Sell 1 · +{0}
+partida.linea_circulo|Círculo {0} · Ciclo {1} · cierre en {2}|Circle {0} · Cycle {1} · closes in {2}
+partida.linea_tributo|Tributo próximo: {0}|Next Tribute: {0}
+partida.linea_neto|Neto: +{0}/s|Net: +{0}/s
+partida.linea_neto_negativo|Neto: -{0}/s|Net: -{0}/s
+partida.linea_deuda|Deuda: {0}|Debt: {0}
+partida.pausar|Pausa|Pause
+partida.reanudar|Reanudar|Resume
+partida.aviso_cierre|Cierre del ciclo {0}: Tributo de {1}|Cycle {0} closed: Tribute of {1}
+partida.aviso_circulo|Has llegado al Círculo {0}|You reached Circle {0}
+partida.quiebra_titulo|Aviso de quiebra|Bankruptcy warning
+partida.quiebra_mensaje|Tu deuda ({0}) supera tu límite de crédito ({1}).\n\nSi sigue así en el próximo cierre de ciclo, será bancarrota.\n\nPuedes vender edificios, suspender los que pierden dinero o pagar deuda. La partida queda en pausa.|Your debt ({0}) is above your credit limit ({1}).\n\nIf it stays that way at the next cycle close, you go bankrupt.\n\nYou can sell buildings, suspend the ones losing money or repay debt. The game is paused.
+partida.quiebra_aceptar|Entendido|Got it
+partida.fin_titulo.Bancarrota|Bancarrota|Bankruptcy
+partida.fin_titulo.Abdicacion|Has abdicado|You abdicated
+partida.fin_titulo.Conquista|Has conquistado el infierno|You conquered Hell
+partida.fin_titulo.Ninguna|Fin de la administración|End of the administration
+partida.fin_mensaje|Círculo alcanzado: {0}\nCiclos completados: {1}\nTiempo de gobierno: {2}\nTributo pagado: {3}\n\nLegado obtenido: +{4}\nLegado total: {5}|Circle reached: {0}\nCycles completed: {1}\nTime in power: {2}\nTribute paid: {3}\n\nLegacy earned: +{4}\nTotal Legacy: {5}
+partida.fin_aceptar|Nueva administración|New administration

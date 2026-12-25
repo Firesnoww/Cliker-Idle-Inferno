@@ -29,6 +29,7 @@ public static partial class ConstructorCliker
     private const string RUTA_TEXTO_FLOTANTE = CARPETA_PREFABS + "/Texto_Flotante.prefab";
     private const string RUTA_EVENTO = CARPETA_PREFABS + "/Evento_AlmaErrante.prefab";
     private const string RUTA_AVISO = CARPETA_PREFABS + "/Aviso.prefab";
+    private const string RUTA_FILA_ACTIVO = CARPETA_PREFABS + "/Fila_Activo.prefab";
 
     /// <summary>Tamaño de la tarjeta genérica. Las rejillas que la usan toman de aquí su celda.</summary>
     private static readonly Vector2 TAMANO_TARJETA = new Vector2(420f, 150f);
@@ -49,6 +50,7 @@ public static partial class ConstructorCliker
         CrearPrefab(RUTA_TEXTO_FLOTANTE, pisar, ConstruirTextoFlotante);
         CrearPrefab(RUTA_EVENTO, pisar, ConstruirEvento);
         CrearPrefab(RUTA_AVISO, pisar, ConstruirAviso);
+        CrearPrefab(RUTA_FILA_ACTIVO, pisar, ConstruirFilaActivo);
 
         ConectarIconoDeFilaEdificio();
         AssetDatabase.SaveAssets();
@@ -149,6 +151,39 @@ public static partial class ConstructorCliker
         Asignar(tarjeta, "boton", boton);
         Asignar(tarjeta, "icono", imagenIcono);
         Asignar(tarjeta, "fondo", fondo);
+
+        return raiz.gameObject;
+    }
+
+    /// <summary>Fila de la lista de activos del panel de finanzas: un edificio con sus botones de suspender y vender.</summary>
+    private static GameObject ConstruirFilaActivo()
+    {
+        RectTransform raiz = Nodo("Fila_Activo", null);
+        raiz.sizeDelta = new Vector2(740f, 92f);
+        Image fondo = Imagen(raiz, PANEL_CLARO);
+
+        var fila = raiz.gameObject.AddComponent<UI_FilaActivo>();
+
+        TextMeshProUGUI nombre = Texto("Nombre", raiz, "Edificio ×0", 23f, TextAlignmentOptions.Left);
+        Estirar(nombre.rectTransform, 0f, 0.5f, 0.58f, 1f, 16f, 0f, 0f, 6f);
+        nombre.fontStyle = FontStyles.Bold;
+
+        TextMeshProUGUI detalle = Texto("Detalle", raiz, "Produce 0/s", 16f, TextAlignmentOptions.Left, TEXTO_TENUE);
+        Estirar(detalle.rectTransform, 0f, 0f, 0.58f, 0.5f, 16f, 6f, 0f, 0f);
+
+        Button suspender = Boton("Boton_Suspender", raiz, null, 18f, BOTON, "Suspender");
+        Estirar((RectTransform)suspender.transform, 0.59f, 0.14f, 0.775f, 0.86f);
+
+        Button vender = Boton("Boton_Vender", raiz, null, 17f, PELIGRO, "Vender 1");
+        Estirar((RectTransform)vender.transform, 0.785f, 0.14f, 0.985f, 0.86f);
+
+        Asignar(fila, "textoNombre", nombre);
+        Asignar(fila, "textoDetalle", detalle);
+        Asignar(fila, "botonSuspender", suspender);
+        Asignar(fila, "textoBotonSuspender", TextoDe(suspender));
+        Asignar(fila, "botonVender", vender);
+        Asignar(fila, "textoBotonVender", TextoDe(vender));
+        Asignar(fila, "fondo", fondo);
 
         return raiz.gameObject;
     }

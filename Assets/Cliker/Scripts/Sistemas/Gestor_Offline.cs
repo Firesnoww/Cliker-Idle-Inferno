@@ -53,6 +53,13 @@ public class Gestor_Offline : MonoBehaviour
             yield break;
         }
 
+        // En el roguelite la partida se congela al cerrar el juego: ni
+        // ingresos ni gastos mientras no se juega.
+        if (contexto.Partida != null)
+        {
+            yield break;
+        }
+
         // Los edificios se generan en el Start de GeneradorEdificios y las
         // bonificaciones se registran en el Start de cada gestor: se esperan
         // unos frames para calcular con la producción real.

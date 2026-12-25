@@ -57,6 +57,7 @@ public static partial class ConstructorCliker
         Gestor_Estadisticas estadisticas = Gestor<Gestor_Estadisticas>(sistemas.transform, "GestorEstadisticas");
         Gestor_Offline offline = Gestor<Gestor_Offline>(sistemas.transform, "GestorOffline");
         Gestor_Feedback feedback = Gestor<Gestor_Feedback>(sistemas.transform, "GestorFeedback");
+        Gestor_Partida partida = Gestor<Gestor_Partida>(sistemas.transform, "GestorPartida");
 
         GeneradorEdificios generadorEdificios = Gestor<GeneradorEdificios>(sistemas.transform, "GeneradorEdificios");
         GeneradorInfraestructura generadorInfraestructura = Gestor<GeneradorInfraestructura>(sistemas.transform, "GeneradorInfraestructura");
@@ -111,13 +112,17 @@ public static partial class ConstructorCliker
         FranjaSuperior(tituloOficina.rectTransform, 8f, 40f);
         tituloOficina.fontStyle = FontStyles.Bold;
 
-        TextMeshProUGUI textoAlmas = Texto("Texto_Almas", panelOficina, "Almas: 0", 24f, TextAlignmentOptions.Left);
-        FranjaSuperior(textoAlmas.rectTransform, 54f, 34f, 24f, 24f);
+        // Resumen de la partida, siempre a la vista: Círculo y ciclo, Tributo y neto.
+        TextMeshProUGUI textoCirculo = Texto("Texto_Circulo", panelOficina, "Círculo 1", 22f, TextAlignmentOptions.Left);
+        FranjaSuperior(textoCirculo.rectTransform, 52f, 32f, 24f, 24f);
 
-        TextMeshProUGUI textoObolos = Texto("Texto_Obolos", panelOficina, "Óbolos: 0", 24f, TextAlignmentOptions.Left);
-        FranjaSuperior(textoObolos.rectTransform, 90f, 34f, 24f, 24f);
+        TextMeshProUGUI textoTributo = Texto("Texto_Tributo", panelOficina, "Tributo próximo: 0", 22f, TextAlignmentOptions.Left, DESTACADO);
+        FranjaSuperior(textoTributo.rectTransform, 86f, 32f, 24f, 24f);
 
-        Button botonPrestigio = BotonDeOficina(panelOficina, "Boton_Renacer", "pestana.prestigio", 0, 1);
+        TextMeshProUGUI textoNeto = Texto("Texto_Neto", panelOficina, "Neto: +0/s", 22f, TextAlignmentOptions.Left);
+        FranjaSuperior(textoNeto.rectTransform, 120f, 32f, 24f, 24f);
+
+        Button botonPausa = BotonDeOficina(panelOficina, "Boton_Pausa", "partida.pausar", 0, 1);
         Button botonLogros = BotonDeOficina(panelOficina, "Boton_Logros", "pestana.logros", 1, 1);
         Button botonEstadisticas = BotonDeOficina(panelOficina, "Boton_Estadisticas", "pestana.estadisticas", 0, 0);
         Button botonOpciones = BotonDeOficina(panelOficina, "Boton_Opciones", "pestana.opciones", 1, 0);
@@ -131,7 +136,7 @@ public static partial class ConstructorCliker
         Button botonEdificios = BotonDePestana(botonera, "Boton_Edificios", "pestana.edificios", 0);
         Button botonMejoras = BotonDePestana(botonera, "Boton_Mejoras", "pestana.mejoras", 1);
         Button botonInfraestructura = BotonDePestana(botonera, "Boton_Infraestructura", "pestana.infraestructura", 2);
-        Button botonGacha = BotonDePestana(botonera, "Boton_Gacha", "pestana.gacha", 3);
+        Button botonFinanzas = BotonDePestana(botonera, "Boton_Finanzas", "pestana.finanzas", 3);
 
         var botonesCantidad = new List<Object>();
         string[] etiquetasCantidad = { "x1", "x10", "x100", null };
@@ -165,43 +170,30 @@ public static partial class ConstructorCliker
         RectTransform contenedorInfraestructura = ListaConScroll("Lista", zonaInfraestructura);
         ApilarEnVertical(contenedorInfraestructura);
 
-        // Zona: Gacha
-        RectTransform zonaGacha = Zona(zonas, "Zona_Gacha");
-        RectTransform cabeceraGacha = FranjaSuperior(Nodo("Cabecera", zonaGacha), 10f, 150f, 10f, 10f);
-        Imagen(cabeceraGacha, PANEL_CLARO, false);
-        TextMeshProUGUI resumenGacha = Texto("Texto_Resumen", cabeceraGacha, "Óbolos: 0", 26f, TextAlignmentOptions.Left);
-        Estirar(resumenGacha.rectTransform, 0f, 0.5f, 0.62f, 1f, 18f, 0f, 0f, 6f);
-        TextMeshProUGUI ayudaGacha = Texto("Texto_Ayuda", cabeceraGacha, null, 18f, TextAlignmentOptions.TopLeft, TEXTO_TENUE, "gacha.ayuda");
-        Estirar(ayudaGacha.rectTransform, 0f, 0f, 0.62f, 0.5f, 18f, 6f, 0f, 0f);
-        Button botonTirarUna = Boton("Boton_TirarUna", cabeceraGacha, "gacha.tirar_una", 26f, BOTON);
-        Estirar((RectTransform)botonTirarUna.transform, 0.64f, 0.16f, 0.81f, 0.84f);
-        Button botonTirarDiez = Boton("Boton_TirarDiez", cabeceraGacha, "gacha.tirar_diez", 26f, ACENTO);
-        Estirar((RectTransform)botonTirarDiez.transform, 0.82f, 0.16f, 0.99f, 0.84f);
+        // Zona: Finanzas
+        RectTransform zonaFinanzas = Zona(zonas, "Zona_Finanzas");
+        RectTransform panelResumenFinanzas = Estirar(Nodo("Panel_Resumen", zonaFinanzas), 0f, 0f, 0.42f, 1f, 10f, 10f, 5f, 10f);
+        Imagen(panelResumenFinanzas, PANEL_CLARO, false);
+        TextMeshProUGUI resumenFinanzas = Texto("Texto_Resumen", panelResumenFinanzas, string.Empty, 21f, TextAlignmentOptions.TopLeft);
+        Estirar(resumenFinanzas.rectTransform, 0f, 0.40f, 1f, 1f, 18f, 0f, 18f, 14f);
+        resumenFinanzas.overflowMode = TextOverflowModes.Truncate;
+        TextMeshProUGUI ultimoCicloFinanzas = Texto("Texto_UltimoCiclo", panelResumenFinanzas, string.Empty, 17f, TextAlignmentOptions.TopLeft, TEXTO_TENUE);
+        Estirar(ultimoCicloFinanzas.rectTransform, 0f, 0f, 1f, 0.40f, 18f, 150f, 18f, 0f);
+        ultimoCicloFinanzas.overflowMode = TextOverflowModes.Truncate;
 
-        RectTransform panelResultado = Estirar(Nodo("Panel_Resultado", zonaGacha), 0f, 0f, 0.30f, 1f, 10f, 10f, 5f, 170f);
-        Imagen(panelResultado, PANEL_CLARO, false);
-        TextMeshProUGUI resultadoGacha = Texto("Texto_Resultado", panelResultado, string.Empty, 19f, TextAlignmentOptions.TopLeft);
-        Estirar(resultadoGacha.rectTransform, 0f, 0f, 1f, 1f, 14f, 14f, 14f, 14f);
-        resultadoGacha.overflowMode = TextOverflowModes.Truncate;
+        Button botonPrestamo = Boton("Boton_Prestamo", panelResumenFinanzas, null, 18f, BOTON, "Pedir préstamo");
+        Fijar((RectTransform)botonPrestamo.transform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(12f, 78f), new Vector2(248f, 58f));
+        Button botonAmortizar = Boton("Boton_PagarDeuda", panelResumenFinanzas, "finanzas.amortizar", 18f, BOTON);
+        Fijar((RectTransform)botonAmortizar.transform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-12f, 78f), new Vector2(248f, 58f));
+        Button botonExpandir = Boton("Boton_Expandir", panelResumenFinanzas, null, 17f, ACENTO, "Expandir");
+        Fijar((RectTransform)botonExpandir.transform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(12f, 12f), new Vector2(346f, 58f));
+        Button botonAbdicar = Boton("Boton_Abdicar", panelResumenFinanzas, "finanzas.abdicar", 18f, PELIGRO);
+        Fijar((RectTransform)botonAbdicar.transform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-12f, 12f), new Vector2(150f, 58f));
 
-        RectTransform columnaColeccion = Estirar(Nodo("Panel_Coleccion", zonaGacha), 0.30f, 0f, 1f, 1f, 5f, 10f, 10f, 170f);
-        RectTransform contenedorColeccion = ListaConScroll("Lista", CuerpoConTitulo(columnaColeccion, "titulo.coleccion"));
-        ColocarEnRejilla(contenedorColeccion, TAMANO_TARJETA);
-        var panelGacha = zonaGacha.gameObject.AddComponent<UI_PanelGacha>();
-
-        // Zona: Prestigio
-        RectTransform zonaPrestigio = Zona(zonas, "Zona_Prestigio");
-        RectTransform panelResumenPrestigio = Estirar(Nodo("Panel_Resumen", zonaPrestigio), 0f, 0f, 0.30f, 1f, 10f, 10f, 5f, 10f);
-        Imagen(panelResumenPrestigio, PANEL_CLARO, false);
-        TextMeshProUGUI resumenPrestigio = Texto("Texto_Resumen", panelResumenPrestigio, string.Empty, 24f, TextAlignmentOptions.TopLeft);
-        Estirar(resumenPrestigio.rectTransform, 0f, 0f, 1f, 1f, 18f, 120f, 18f, 18f);
-        Button botonRenacer = Boton("Boton_Renacer", panelResumenPrestigio, null, 26f, ACENTO, "Renacer");
-        FranjaInferior((RectTransform)botonRenacer.transform, 16f, 88f, 16f, 16f);
-
-        RectTransform columnaMejorasPrestigio = Estirar(Nodo("Panel_MejorasPermanentes", zonaPrestigio), 0.30f, 0f, 1f, 1f, 5f, 10f, 10f, 10f);
-        RectTransform contenedorPrestigio = ListaConScroll("Lista", CuerpoConTitulo(columnaMejorasPrestigio, "titulo.mejoras_permanentes"));
-        ColocarEnRejilla(contenedorPrestigio, TAMANO_TARJETA);
-        var panelPrestigio = zonaPrestigio.gameObject.AddComponent<UI_PanelPrestigio>();
+        RectTransform columnaActivos = Estirar(Nodo("Panel_Activos", zonaFinanzas), 0.42f, 0f, 1f, 1f, 5f, 10f, 10f, 10f);
+        RectTransform contenedorActivos = ListaConScroll("Lista", CuerpoConTitulo(columnaActivos, "titulo.activos"));
+        ApilarEnVertical(contenedorActivos);
+        var panelFinanzas = zonaFinanzas.gameObject.AddComponent<UI_PanelFinanzas>();
 
         // Zona: Logros
         RectTransform zonaLogros = Zona(zonas, "Zona_Logros");
@@ -285,11 +277,11 @@ public static partial class ConstructorCliker
 
         // ---------------------------------------------------------------- Cableado
         var pestanas = columnaDerecha.gameObject.AddComponent<UI_Pestanas>();
-        AsignarLista(pestanas, "botones", new List<Object> { botonEdificios, botonMejoras, botonInfraestructura, botonGacha, botonPrestigio, botonLogros, botonEstadisticas, botonOpciones });
+        AsignarLista(pestanas, "botones", new List<Object> { botonEdificios, botonMejoras, botonInfraestructura, botonFinanzas, botonLogros, botonEstadisticas, botonOpciones });
         AsignarLista(pestanas, "paneles", new List<Object>
         {
-            zonaEdificios.gameObject, zonaMejoras.gameObject, zonaInfraestructura.gameObject, zonaGacha.gameObject,
-            zonaPrestigio.gameObject, zonaLogros.gameObject, zonaEstadisticas.gameObject, zonaOpciones.gameObject
+            zonaEdificios.gameObject, zonaMejoras.gameObject, zonaInfraestructura.gameObject, zonaFinanzas.gameObject,
+            zonaLogros.gameObject, zonaEstadisticas.gameObject, zonaOpciones.gameObject
         });
         Asignar(pestanas, "colorActivo", ACENTO);
         Asignar(pestanas, "colorInactivo", BOTON);
@@ -297,8 +289,6 @@ public static partial class ConstructorCliker
         var hud = columnaIzquierda.gameObject.AddComponent<UI_HUD>();
         Asignar(hud, "contexto", contexto);
         Asignar(hud, "textoPorClick", textoPorClic);
-        Asignar(hud, "textoAlmas", textoAlmas);
-        Asignar(hud, "textoObolos", textoObolos);
         Asignar(hud, "textoBuffs", textoBuffs);
         AsignarLista(hud, "botonesCantidad", botonesCantidad);
         Asignar(hud, "colorCantidadActiva", ACENTO);
@@ -320,19 +310,21 @@ public static partial class ConstructorCliker
         Asignar(contexto, "offline", offline);
         Asignar(contexto, "opciones", opciones);
         Asignar(contexto, "sonido", sonido);
+        Asignar(contexto, "partida", partida);
 
         Asignar(economia, "textAgonia", textoAgonia);
         Asignar(economia, "textProduccionTotal", textoProduccion);
 
         Asignar(guardado, "gestorEconomia", economia);
-        AsignarLista(guardado, "sistemasGuardables", new List<Object> { mejoras, prestigio, gacha, logros, estadisticas });
+        AsignarLista(guardado, "sistemasGuardables", new List<Object> { mejoras, prestigio, gacha, logros, estadisticas, partida });
 
         Asignar(mejoras, "catalogo", AssetDatabase.LoadAssetAtPath<CatalogoMejoras>(RUTA_CATALOGO_MEJORAS));
         Asignar(prestigio, "configuracion", AssetDatabase.LoadAssetAtPath<ConfiguracionPrestigio>(RUTA_CONFIG_PRESTIGIO));
         Asignar(gacha, "catalogo", AssetDatabase.LoadAssetAtPath<CatalogoGacha>(RUTA_CATALOGO_GACHA));
         Asignar(logros, "catalogo", AssetDatabase.LoadAssetAtPath<CatalogoLogros>(RUTA_CATALOGO_LOGROS));
+        Asignar(partida, "configuracion", AssetDatabase.LoadAssetAtPath<ConfiguracionPartida>(RUTA_CONFIG_PARTIDA));
 
-        foreach (Object gestor in new Object[] { mejoras, prestigio, gacha, eventos, logros, estadisticas, offline, opciones, feedback })
+        foreach (Object gestor in new Object[] { mejoras, prestigio, gacha, eventos, logros, estadisticas, offline, opciones, feedback, partida })
         {
             Asignar(gestor, "contexto", contexto);
         }
@@ -371,21 +363,28 @@ public static partial class ConstructorCliker
         Asignar(panelMejorasGenerales, "prefabTarjeta", prefabTarjeta);
         Asignar(panelMejorasGenerales, "contenedor", contenedorMejorasGenerales);
 
-        Asignar(panelGacha, "contexto", contexto);
-        Asignar(panelGacha, "textoResumen", resumenGacha);
-        Asignar(panelGacha, "botonTirarUna", botonTirarUna);
-        Asignar(panelGacha, "botonTirarDiez", botonTirarDiez);
-        Asignar(panelGacha, "textoResultado", resultadoGacha);
-        Asignar(panelGacha, "prefabTarjeta", prefabTarjeta);
-        Asignar(panelGacha, "contenedor", contenedorColeccion);
+        Asignar(panelFinanzas, "contexto", contexto);
+        Asignar(panelFinanzas, "textoResumen", resumenFinanzas);
+        Asignar(panelFinanzas, "textoUltimoCiclo", ultimoCicloFinanzas);
+        Asignar(panelFinanzas, "botonPrestamo", botonPrestamo);
+        Asignar(panelFinanzas, "textoBotonPrestamo", TextoDe(botonPrestamo));
+        Asignar(panelFinanzas, "botonAmortizar", botonAmortizar);
+        Asignar(panelFinanzas, "botonExpandir", botonExpandir);
+        Asignar(panelFinanzas, "textoBotonExpandir", TextoDe(botonExpandir));
+        Asignar(panelFinanzas, "botonAbdicar", botonAbdicar);
+        Asignar(panelFinanzas, "popup", popup);
+        Asignar(panelFinanzas, "prefabFila", ComponenteDePrefab<UI_FilaActivo>(RUTA_FILA_ACTIVO));
+        Asignar(panelFinanzas, "contenedor", contenedorActivos);
 
-        Asignar(panelPrestigio, "contexto", contexto);
-        Asignar(panelPrestigio, "textoResumen", resumenPrestigio);
-        Asignar(panelPrestigio, "botonRenacer", botonRenacer);
-        Asignar(panelPrestigio, "textoBotonRenacer", TextoDe(botonRenacer));
-        Asignar(panelPrestigio, "popup", popup);
-        Asignar(panelPrestigio, "prefabTarjeta", prefabTarjeta);
-        Asignar(panelPrestigio, "contenedor", contenedorPrestigio);
+        var uiPartida = objetoCanvas.AddComponent<UI_Partida>();
+        Asignar(uiPartida, "contexto", contexto);
+        Asignar(uiPartida, "popup", popup);
+        Asignar(uiPartida, "toasts", toasts);
+        Asignar(uiPartida, "textoCirculo", textoCirculo);
+        Asignar(uiPartida, "textoTributo", textoTributo);
+        Asignar(uiPartida, "textoNeto", textoNeto);
+        Asignar(uiPartida, "botonPausa", botonPausa);
+        Asignar(uiPartida, "textoBotonPausa", TextoDe(botonPausa));
 
         Asignar(panelLogros, "contexto", contexto);
         Asignar(panelLogros, "textoResumen", resumenLogros);

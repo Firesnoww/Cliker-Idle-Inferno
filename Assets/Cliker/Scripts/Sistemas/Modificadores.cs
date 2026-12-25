@@ -37,7 +37,10 @@ public enum Estadistica
     /// <summary>Horas extra de tope de producción con el juego cerrado (operación Plano).</summary>
     HorasOffline = 12,
     /// <summary>Ranuras extra para equipar aspectos (operación Plano).</summary>
-    RanurasAspectos = 13
+    RanurasAspectos = 13,
+
+    /// <summary>Multiplicador del mantenimiento de los edificios (roguelite).</summary>
+    MantenimientoEdificios = 14
 }
 
 /// <summary>Cómo se combina un modificador con los demás de la misma estadística.</summary>

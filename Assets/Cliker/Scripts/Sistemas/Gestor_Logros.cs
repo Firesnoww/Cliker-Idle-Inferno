@@ -96,6 +96,13 @@ public class Gestor_Logros : MonoBehaviour, IFuenteModificadores, IGuardable
 
     public void AportarModificadores(SistemaModificadores sistema)
     {
+        // En el roguelite lo permanente abre opciones, no da poder: el
+        // bono de producción por logro solo vale en el modo clásico.
+        if (contexto != null && contexto.Partida != null)
+        {
+            return;
+        }
+
         if (catalogo != null && obtenidos.Count > 0)
         {
             sistema.Agregar(

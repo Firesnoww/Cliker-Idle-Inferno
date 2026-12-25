@@ -37,7 +37,7 @@ public static class MigradorGuardado
     /// </summary>
     // - v4: se añaden las secciones de mejoras generales, prestigio, gacha,
     //   logros y estadísticas, y economia.agoniaTodasLasVidas. Ver MigrarDeV3AV4.
-    public const int VERSION_ACTUAL = 4;
+    public const int VERSION_ACTUAL = 5;
 
     /// <summary>
     /// Marca en PlayerPrefs que indica que la migración a JSON ya se hizo.
@@ -197,6 +197,11 @@ public static class MigradorGuardado
                     datos.version = 3;
                     break;
 
+                case 4:
+                    MigrarDeV4AV5(datos);
+                    datos.version = 5;
+                    break;
+
                 case 3:
                     MigrarDeV3AV4(datos);
                     datos.version = 4;
@@ -290,6 +295,31 @@ public static class MigradorGuardado
     /// <summary>
     /// Comprueba si existe alguna clave de edificio en PlayerPrefs.
     /// </summary>
+    /// <summary>
+    /// Versión 4 -> 5: el juego pasa de idle clásico a roguelite.
+    ///
+    /// La partida idle antigua no se puede convertir en una partida del
+    /// roguelite (no tiene Círculos, deuda ni Tributo, y sus bonos
+    /// permanentes romperían el equilibrio), así que se empieza una
+    /// administración nueva. Se conservan las estadísticas.
+    /// </summary>
+    private static void MigrarDeV4AV5(DatosGuardadoJuego datos)
+    {
+        DatosEstadisticasGuardadas estadisticas = datos.estadisticas;
+
+        datos.economia = new DatosEconomiaGuardada();
+        datos.edificios = new List<DatosEdificioGuardado>();
+        datos.infraestructuras = new List<DatosInfraestructuraGuardado>();
+        datos.mejorasCompradas = new List<int>();
+        datos.prestigio = null;
+        datos.gacha = null;
+        datos.logros = new List<int>();
+        datos.partida = new DatosPartidaGuardada();
+        datos.perfil = new DatosPerfilGuardado();
+        datos.estadisticas = estadisticas;
+        datos.AsegurarSecciones();
+    }
+
     private static bool HayAlgunEdificioGuardado()
     {
         for (int id = 0; id <= ID_MAXIMO_EXPLORADO; id++)

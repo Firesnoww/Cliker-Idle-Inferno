@@ -81,6 +81,15 @@ public class Productor : MonoBehaviour, IFuenteDeNivelesObtenidos
     /// </summary>
     private bool inicializadoPorCodigo;
 
+    // --- Reglas del roguelite. Las fija Gestor_Partida; con los valores
+    // por defecto el edificio se comporta como en el modo clásico.
+    private bool suspendido;
+    private bool bloqueadoPorCirculo;
+    private double factorDePartida = 1d;
+    private double mantenimientoRelativo;
+    private double crecimientoMantenimientoPorMejora = 1d;
+    private double factorMantenimientoSuspendido = 1d;
+
     /// <summary>
     /// Sistema del que se leen las bonificaciones externas. Lo inyecta
     /// Gestor_Economia; puede ser null (pruebas o uso aislado), y entonces
@@ -136,6 +145,12 @@ public class Productor : MonoBehaviour, IFuenteDeNivelesObtenidos
     /// Ver ObtenerEstadoProgreso y RevisarDesbloqueoPermanente.
     /// </summary>
     public bool Desbloqueado => desbloqueado;
+
+    /// <summary>True si el jugador lo suspendió: no produce y paga menos mantenimiento.</summary>
+    public bool Suspendido => suspendido;
+
+    /// <summary>True si pertenece a un Círculo que el imperio aún no ha alcanzado.</summary>
+    public bool BloqueadoPorCirculo => bloqueadoPorCirculo;
 
     string IFuenteDeNivelesObtenidos.NombreMostrado => Nombre;
     int IFuenteDeNivelesObtenidos.OrdenParaListado => OrdenProgresion;
@@ -226,7 +241,8 @@ public class Productor : MonoBehaviour, IFuenteDeNivelesObtenidos
             idEdificio = Id,
             cantidad = cantidadEdificios,
             nivelMejoraProduccion = nivelMejoraLocal,
-            desbloqueado = desbloqueado
+            desbloqueado = desbloqueado,
+            suspendido = suspendido
         };
     }
 
@@ -257,9 +273,11 @@ public class Productor : MonoBehaviour, IFuenteDeNivelesObtenidos
             cantidadEdificios = 0;
             nivelMejoraLocal = 0;
             desbloqueado = false;
+            suspendido = false;
         }
         else
         {
+            suspendido = estadoGuardado.suspendido;
             cantidadEdificios = Mathf.Max(0, estadoGuardado.cantidad);
             nivelMejoraLocal = Mathf.Clamp(estadoGuardado.nivelMejoraProduccion, 0, ObtenerCantidadMaximaMejorasLocales());
             desbloqueado = estadoGuardado.desbloqueado;
@@ -325,7 +343,7 @@ public class Productor : MonoBehaviour, IFuenteDeNivelesObtenidos
     /// </summary>
     public EstadoProgresoEdificio ObtenerEstadoProgreso(double agoniaActual)
     {
-        if (datosEdificio == null)
+        if (datosEdificio == null || bloqueadoPorCirculo)
         {
             return EstadoProgresoEdificio.Oculto;
         }
@@ -368,7 +386,7 @@ public class Productor : MonoBehaviour, IFuenteDeNivelesObtenidos
     /// </summary>
     public bool RevisarDesbloqueoPermanente(double agoniaActual)
     {
-        if (desbloqueado || datosEdificio == null)
+        if (desbloqueado || datosEdificio == null || bloqueadoPorCirculo)
         {
             return false;
         }
@@ -515,7 +533,7 @@ public class Productor : MonoBehaviour, IFuenteDeNivelesObtenidos
         }
 
         double multiplicadorLocal = Math.Pow(2d, nivelMejoraLocal);
-        double produccion = ProduccionBase * multiplicadorLocal;
+        double produccion = ProduccionBase * factorDePartida * multiplicadorLocal;
 
         // Bonificaciones externas: las propias de este edificio y las
         // globales (infraestructura, mejoras, logros, prestigio, gacha,
@@ -537,7 +555,106 @@ public class Productor : MonoBehaviour, IFuenteDeNivelesObtenidos
     /// </summary>
     public double ObtenerProduccionTotal()
     {
+        if (suspendido)
+        {
+            return 0d;
+        }
+
         return cantidadEdificios * ObtenerProduccionPorUnidad();
+    }
+
+    /// <summary>
+    /// Fija las reglas que la partida impone a este edificio.
+    /// - bloqueado: pertenece a un Círculo aún no alcanzado.
+    /// - factor: ritmo de producción de la partida para este edificio.
+    /// - mantenimiento: parte de su producción base que cuesta mantener una unidad.
+    /// - crecimientoPorMejora: cuánto encarece el mantenimiento cada mejora local.
+    /// - factorSuspendido: parte del mantenimiento que se sigue pagando al suspenderlo.
+    /// </summary>
+    public void EstablecerReglasDePartida(bool bloqueado, double factor, double mantenimiento, double crecimientoPorMejora, double factorSuspendido)
+    {
+        bloqueadoPorCirculo = bloqueado;
+        factorDePartida = factor > 0d ? factor : 1d;
+        mantenimientoRelativo = Math.Max(0d, mantenimiento);
+        crecimientoMantenimientoPorMejora = crecimientoPorMejora > 0d ? crecimientoPorMejora : 1d;
+        factorMantenimientoSuspendido = Math.Min(1d, Math.Max(0d, factorSuspendido));
+        OnDatosCambiados?.Invoke();
+    }
+
+    public void EstablecerSuspendido(bool valor)
+    {
+        if (suspendido == valor)
+        {
+            return;
+        }
+
+        suspendido = valor;
+        OnDatosCambiados?.Invoke();
+    }
+
+    /// <summary>Mantenimiento por segundo de UNA unidad, sin contar si está suspendido.</summary>
+    public double ObtenerMantenimientoPorUnidad()
+    {
+        if (datosEdificio == null || mantenimientoRelativo <= 0d)
+        {
+            return 0d;
+        }
+
+        double mantenimiento = ProduccionBase * factorDePartida * mantenimientoRelativo * Math.Pow(crecimientoMantenimientoPorMejora, nivelMejoraLocal);
+
+        if (modificadores != null)
+        {
+            mantenimiento *= modificadores.Multiplicador(Estadistica.MantenimientoEdificios);
+        }
+
+        return mantenimiento;
+    }
+
+    /// <summary>Mantenimiento por segundo de todas las unidades, ya con la rebaja por suspensión.</summary>
+    public double ObtenerMantenimientoPorSegundo()
+    {
+        double total = cantidadEdificios * ObtenerMantenimientoPorUnidad();
+        return suspendido ? total * factorMantenimientoSuspendido : total;
+    }
+
+    /// <summary>Agonía que se obtendría vendiendo todas las unidades, con el reembolso dado (0.5 = la mitad de su costo).</summary>
+    public double ObtenerValorDeReventa(double reembolso)
+    {
+        return ObtenerReembolsoDe(cantidadEdificios, reembolso);
+    }
+
+    /// <summary>Agonía que devolvería vender las últimas 'unidades' compradas.</summary>
+    public double ObtenerReembolsoDe(int unidades, double reembolso)
+    {
+        unidades = Math.Min(Math.Max(0, unidades), cantidadEdificios);
+
+        if (unidades == 0 || reembolso <= 0d || datosEdificio == null)
+        {
+            return 0d;
+        }
+
+        double m = MultiplicadorCosto;
+        double costoDeEsasUnidades = Math.Abs(m - 1d) < 1e-9d
+            ? CostoBase * unidades
+            : CostoBase * (Math.Pow(m, cantidadEdificios) - Math.Pow(m, cantidadEdificios - unidades)) / (m - 1d);
+
+        return costoDeEsasUnidades * reembolso;
+    }
+
+    /// <summary>Vende unidades y devuelve la Agonía recuperada. Las mejoras locales ya compradas se conservan.</summary>
+    public double VenderEdificios(int unidades, double reembolso)
+    {
+        unidades = Math.Min(Math.Max(0, unidades), cantidadEdificios);
+
+        if (unidades == 0)
+        {
+            return 0d;
+        }
+
+        double recuperado = ObtenerReembolsoDe(unidades, reembolso);
+        cantidadEdificios -= unidades;
+        OnDatosCambiados?.Invoke();
+        return recuperado;
     }
 
     /// <summary>
@@ -724,6 +841,7 @@ public class Productor : MonoBehaviour, IFuenteDeNivelesObtenidos
     {
         cantidadEdificios = 0;
         nivelMejoraLocal = 0;
+        suspendido = false;
         desbloqueado = CostoBase <= 0d;
 
         OnDatosCambiados?.Invoke();

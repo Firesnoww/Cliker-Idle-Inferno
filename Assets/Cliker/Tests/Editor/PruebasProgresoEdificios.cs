@@ -319,14 +319,15 @@ public class PruebasProgresoEdificios
 
         Assert.IsTrue(exito, error);
         Assert.AreEqual(MigradorGuardado.VERSION_ACTUAL, datosV1.version);
-        Assert.IsTrue(datosV1.BuscarEdificio(1).desbloqueado, "Un edificio con unidades debe migrar como desbloqueado.");
-        Assert.IsFalse(datosV1.BuscarEdificio(2).desbloqueado, "Un edificio sin nada comprado no debe migrar como desbloqueado.");
 
-        // Los demás datos no deben alterarse por la migración.
-        Assert.AreEqual("500", datosV1.economia.agonia);
-        Assert.AreEqual("9000", datosV1.economia.agoniaHistorica);
-        Assert.AreEqual(12, datosV1.BuscarEdificio(1).cantidad);
-        Assert.AreEqual(1, datosV1.BuscarEdificio(1).nivelMejoraProduccion);
+        // Desde el formato 5 el juego es un roguelite: una partida idle
+        // antigua, de la versión que sea, no se convierte. La cadena de
+        // migraciones sigue recorriéndose entera sin errores y termina en una
+        // administración nueva.
+        Assert.AreEqual(0, datosV1.edificios.Count, "La partida idle antigua no pasa al roguelite.");
+        Assert.AreEqual(0d, ValorEconomico.DesdeTexto(datosV1.economia.agonia));
+        Assert.IsNotNull(datosV1.partida);
+        Assert.IsNotNull(datosV1.perfil);
     }
 
     [Test]

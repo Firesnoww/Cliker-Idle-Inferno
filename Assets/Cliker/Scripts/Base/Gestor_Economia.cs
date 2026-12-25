@@ -150,6 +150,18 @@ public class Gestor_Economia : MonoBehaviour, IFuenteModificadores
     public event Action OnCantidadCompraCambio;
 
     /// <summary>
+    /// Se dispara con cada entrada o salida de Agonía, con su categoría.
+    /// Lo escucha la partida para llevar el libro mayor.
+    /// </summary>
+    public event Action<CategoriaFinanzas, double> OnMovimiento;
+
+    /// <summary>True mientras la partida está en pausa o terminada: no hay producción ni clics.</summary>
+    public bool ProduccionDetenida { get; set; }
+
+    /// <summary>True cuando la partida terminó: tampoco se puede comprar.</summary>
+    public bool OperacionesBloqueadas { get; set; }
+
+    /// <summary>
     /// Cuántas unidades compra cada pulsación del botón de un edificio.
     /// 0 significa "Máx": todas las que alcance a pagar.
     /// </summary>
@@ -427,11 +439,21 @@ public class Gestor_Economia : MonoBehaviour, IFuenteModificadores
         // Se limita a unos segundos para que suspender el equipo no regale
         // horas de producción al 100% (eso lo calcula Gestor_Offline).
         double segundos = Math.Min(Time.unscaledDeltaTime, SEGUNDOS_MAXIMOS_POR_FRAME);
+        if (ProduccionDetenida)
+        {
+            return;
+        }
+
         double agoniaGeneradaEsteFrame = produccionTotalPorSegundo * segundos;
 
         agonia += agoniaGeneradaEsteFrame;
         agoniaHistorica += agoniaGeneradaEsteFrame;
         agoniaTodasLasVidas += agoniaGeneradaEsteFrame;
+
+        if (agoniaGeneradaEsteFrame > 0d)
+        {
+            OnMovimiento?.Invoke(CategoriaFinanzas.Produccion, agoniaGeneradaEsteFrame);
+        }
 
         OnAgoniaCambio?.Invoke();
         OnAgoniaHistoricaCambio?.Invoke();
@@ -487,7 +509,7 @@ public class Gestor_Economia : MonoBehaviour, IFuenteModificadores
     /// No escribe nada en disco: dispara OnAgoniaHistoricaCambio, y es
     /// Gestor_Guardado quien decide cuándo conviene guardar de verdad.
     /// </summary>
-    public void AgregarAgonia(double cantidad)
+    public void AgregarAgonia(double cantidad, CategoriaFinanzas categoria = CategoriaFinanzas.OtrosIngresos)
     {
         if (cantidad <= 0d)
         {
@@ -497,6 +519,7 @@ public class Gestor_Economia : MonoBehaviour, IFuenteModificadores
         agonia += cantidad;
         agoniaHistorica += cantidad;
         agoniaTodasLasVidas += cantidad;
+        OnMovimiento?.Invoke(categoria, cantidad);
 
         ActualizarTextosEconomia();
 
@@ -512,9 +535,9 @@ public class Gestor_Economia : MonoBehaviour, IFuenteModificadores
     /// Si alcanza: resta la Agonía, actualiza la UI, guarda y devuelve true.
     /// Si no alcanza: no hace nada y devuelve false.
     /// </summary>
-    public bool GastarAgonia(double cantidad)
+    public bool GastarAgonia(double cantidad, CategoriaFinanzas categoria = CategoriaFinanzas.Compras)
     {
-        if (cantidad <= 0d)
+        if (cantidad <= 0d || OperacionesBloqueadas)
         {
             return false;
         }
@@ -525,6 +548,7 @@ public class Gestor_Economia : MonoBehaviour, IFuenteModificadores
         }
 
         agonia -= cantidad;
+        OnMovimiento?.Invoke(categoria, cantidad);
 
         ActualizarTextosEconomia();
 
@@ -565,11 +589,56 @@ public class Gestor_Economia : MonoBehaviour, IFuenteModificadores
     /// Este método es público, void y sin parámetros, así que se conecta
     /// directamente al OnClick del botón principal sin método puente.
     /// </summary>
+    /// <summary>
+    /// Cobra hasta 'cantidad' de la Agonía disponible, aunque no alcance
+    /// para todo, y devuelve lo realmente cobrado. Lo usa la partida para
+    /// el mantenimiento y el Tributo: lo que falte se convierte en deuda.
+    /// </summary>
+    public double CobrarHasta(double cantidad, CategoriaFinanzas categoria)
+    {
+        if (cantidad <= 0d || agonia <= 0d)
+        {
+            return 0d;
+        }
+
+        double cobrado = Math.Min(cantidad, agonia);
+        agonia -= cobrado;
+
+        ActualizarTextosEconomia();
+        OnMovimiento?.Invoke(categoria, cobrado);
+        OnAgoniaCambio?.Invoke();
+
+        return cobrado;
+    }
+
+    /// <summary>
+    /// Añade Agonía que no es ganancia: préstamos y venta de edificios. No
+    /// cuenta para la Agonía histórica, que es la que desbloquea contenido.
+    /// </summary>
+    public void IngresarSinHistorico(double cantidad, CategoriaFinanzas categoria)
+    {
+        if (cantidad <= 0d)
+        {
+            return;
+        }
+
+        agonia += cantidad;
+
+        ActualizarTextosEconomia();
+        OnMovimiento?.Invoke(categoria, cantidad);
+        OnAgoniaCambio?.Invoke();
+    }
+
     public void HacerClickManual()
     {
+        if (ProduccionDetenida)
+        {
+            return;
+        }
+
         double ganado = ObtenerAgoniaPorClick();
 
-        AgregarAgonia(ganado);
+        AgregarAgonia(ganado, CategoriaFinanzas.Clic);
         OnClickManual?.Invoke(ganado);
     }
 
@@ -623,7 +692,7 @@ public class Gestor_Economia : MonoBehaviour, IFuenteModificadores
             return false;
         }
 
-        if (unidades <= 0)
+        if (unidades <= 0 || productor.BloqueadoPorCirculo)
         {
             return false;
         }
@@ -1122,7 +1191,7 @@ public class Gestor_Economia : MonoBehaviour, IFuenteModificadores
         CalcularProduccionTotal();
 
         double ganado = produccionTotalPorSegundo * segundos * eficiencia;
-        AgregarAgonia(ganado);
+        AgregarAgonia(ganado, CategoriaFinanzas.Produccion);
 
         return ganado;
     }

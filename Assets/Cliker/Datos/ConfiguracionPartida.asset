@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c11027e7f1fc3c4895b8602c4f56709, type: 3}
+  m_Name: ConfiguracionPartida
+  m_EditorClassIdentifier: 
+  duracionDelCicloSegundos: 120
+  ritmoDeProduccion: 3
+  aceleracionPorEdificio: 1.9
+  mantenimientoPrimerEdificio: 0.15
+  mantenimientoUltimoEdificio: 0.6
+  crecimientoMantenimientoPorMejora: 1.6
+  mantenimientoSuspendido: 0.25
+  reembolsoPorVenta: 0.5
+  limiteDeCreditoSobreActivos: 0.5
+  interesPorCiclo: 0.1
+  circulos:
+  - ultimoOrdenDeEdificio: 5
+    tasaDeTributoInicial: 0.1
+    crecimientoDeTributoPorCiclo: 1.12
+    costoDeExpansion: 2520000
+    edificiosRequeridos: 40
+  - ultimoOrdenDeEdificio: 10
+    tasaDeTributoInicial: 0.12
+    crecimientoDeTributoPorCiclo: 1.12
+    costoDeExpansion: 540000000000
+    edificiosRequeridos: 150
+  - ultimoOrdenDeEdificio: 15
+    tasaDeTributoInicial: 0.14
+    crecimientoDeTributoPorCiclo: 1.12
+    costoDeExpansion: 6e+17
+    edificiosRequeridos: 320
+  - ultimoOrdenDeEdificio: 21
+    tasaDeTributoInicial: 0.16
+    crecimientoDeTributoPorCiclo: 1.12
+    costoDeExpansion: 4.32e+24
+    edificiosRequeridos: 520
+  legadoPorCirculo: 10
+  ciclosPorPuntoDeLegado: 4
+  legadoPorConquista: 50

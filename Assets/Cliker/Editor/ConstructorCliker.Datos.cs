@@ -19,6 +19,7 @@ public static partial class ConstructorCliker
     private const string RUTA_CATALOGO_LOGROS = CARPETA_DATOS + "/CatalogoLogros.asset";
     private const string RUTA_CATALOGO_GACHA = CARPETA_DATOS + "/CatalogoGacha.asset";
     private const string RUTA_CONFIG_PRESTIGIO = CARPETA_DATOS + "/ConfiguracionPrestigio.asset";
+    private const string RUTA_CONFIG_PARTIDA = CARPETA_DATOS + "/ConfiguracionPartida.asset";
 
     private const OperacionModificador PCT = OperacionModificador.PorcentajeAditivo;
     private const OperacionModificador MULT = OperacionModificador.Multiplicador;
@@ -38,6 +39,7 @@ public static partial class ConstructorCliker
         CrearAsset<CatalogoLogros>(RUTA_CATALOGO_LOGROS, pisar, RellenarLogros);
         CrearAsset<CatalogoGacha>(RUTA_CATALOGO_GACHA, pisar, RellenarGacha);
         CrearAsset<ConfiguracionPrestigio>(RUTA_CONFIG_PRESTIGIO, pisar, RellenarPrestigio);
+        CrearAsset<ConfiguracionPartida>(RUTA_CONFIG_PARTIDA, pisar, configuracion => configuracion.RestablecerCirculosPorDefecto());
 
         AssetDatabase.SaveAssets();
     }

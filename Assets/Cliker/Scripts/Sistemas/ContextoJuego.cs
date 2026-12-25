@@ -48,6 +48,7 @@ public class ContextoJuego : MonoBehaviour
     [SerializeField] private Gestor_Offline offline;
     [SerializeField] private Gestor_Opciones opciones;
     [SerializeField] private Gestor_Audio sonido;
+    [SerializeField] private Gestor_Partida partida;
 
     public Gestor_Economia Economia => economia;
     public Gestor_Guardado Guardado => guardado;
@@ -60,6 +61,9 @@ public class ContextoJuego : MonoBehaviour
     public Gestor_Offline Offline => offline;
     public Gestor_Opciones Opciones => opciones;
     public Gestor_Audio Sonido => sonido;
+
+    /// <summary>Partida del roguelite. Si existe, el juego funciona con Tributo, deuda y bancarrota.</summary>
+    public Gestor_Partida Partida => partida;
 
     /// <summary>Atajo al sistema de bonificaciones, que vive en Gestor_Economia.</summary>
     public SistemaModificadores Modificadores => economia != null ? economia.Modificadores : null;

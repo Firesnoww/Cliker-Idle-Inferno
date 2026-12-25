@@ -90,6 +90,12 @@ public class DatosGuardadoJuego
     /// <summary>Contadores históricos del jugador. Nunca se pierden. Desde la versión 4.</summary>
     public DatosEstadisticasGuardadas estadisticas;
 
+    /// <summary>Partida del roguelite en curso (formato 5). Se pierde al terminar la partida.</summary>
+    public DatosPartidaGuardada partida;
+
+    /// <summary>Progreso permanente entre partidas (formato 5).</summary>
+    public DatosPerfilGuardado perfil;
+
     /// <summary>
     /// Crea una estructura de partida nueva, con todos los valores a cero y
     /// la versión de formato actual.
@@ -130,6 +136,8 @@ public class DatosGuardadoJuego
         if (gacha.equipados == null) { gacha.equipados = new List<int>(); creoAlgo = true; }
         if (logros == null) { logros = new List<int>(); creoAlgo = true; }
         if (estadisticas == null) { estadisticas = new DatosEstadisticasGuardadas(); creoAlgo = true; }
+        if (partida == null) { partida = new DatosPartidaGuardada(); creoAlgo = true; }
+        if (perfil == null) { perfil = new DatosPerfilGuardado(); creoAlgo = true; }
 
         return creoAlgo;
     }
@@ -267,6 +275,43 @@ public class DatosGachaGuardado
 }
 
 /// <summary>Contadores históricos. Sobreviven a cada renacimiento.</summary>
+/// <summary>
+/// Estado de la partida del roguelite: reloj, Círculo, deuda y libro mayor.
+/// Los edificios y la Agonía siguen en sus secciones de siempre.
+/// </summary>
+[Serializable]
+public class DatosPartidaGuardada
+{
+    public bool terminada;
+    public int causaFin;
+    public double segundosTotales;
+    public double segundosEnCiclo;
+    public int ciclo = 1;
+    public int circulo;
+    public int ciclosEnCirculo;
+    public string deuda;
+    public string picoDeProduccion;
+    public string tributoTotalPagado;
+    public bool avisoDeQuiebra;
+    public int legadoDelResultado;
+    public bool legadoYaSumado;
+    public double[] libroCicloActual;
+    public double[] libroCicloAnterior;
+    public double[] libroTotal;
+}
+
+/// <summary>Lo que sobrevive a todas las partidas.</summary>
+[Serializable]
+public class DatosPerfilGuardado
+{
+    public int legado;
+    public int legadoHistorico;
+    public int partidasTerminadas;
+    public int bancarrotas;
+    public int conquistas;
+    public int mejorCirculo;
+}
+
 [Serializable]
 public class DatosEstadisticasGuardadas
 {
@@ -320,6 +365,9 @@ public class DatosEdificioGuardado
     /// MigradorGuardado.MigrarDeV1AV2).
     /// </summary>
     public bool desbloqueado;
+
+    /// <summary>True si el jugador lo tiene suspendido: no produce y paga menos mantenimiento.</summary>
+    public bool suspendido;
 }
 
 /// <summary>

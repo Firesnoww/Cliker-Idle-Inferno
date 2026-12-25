@@ -80,12 +80,12 @@ public class UI_HUD : MonoBehaviour
 
         Escribir(textoPorClick, Loc.T("hud.por_clic", FormateadorNumeros.FormatearNumero(contexto.Economia.ObtenerAgoniaPorClick(), 1)));
 
-        if (contexto.Prestigio != null)
+        if (contexto.Prestigio != null && contexto.Partida == null)
         {
             Escribir(textoAlmas, Loc.T("hud.almas", FormateadorNumeros.FormatearNumero(contexto.Prestigio.AlmasDisponibles, 1)));
         }
 
-        if (contexto.Gacha != null)
+        if (contexto.Gacha != null && contexto.Partida == null)
         {
             Escribir(textoObolos, Loc.T("hud.obolos", contexto.Gacha.Obolos));
         }

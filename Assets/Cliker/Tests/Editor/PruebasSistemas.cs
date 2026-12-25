@@ -498,7 +498,11 @@ public class PruebasSistemas
         Assert.IsTrue(MigradorGuardado.LlevarAVersionActual(datos, out string error), error);
 
         Assert.AreEqual(MigradorGuardado.VERSION_ACTUAL, datos.version);
-        Assert.AreEqual(5000d, ValorEconomico.DesdeTexto(datos.economia.agoniaTodasLasVidas));
+        // Desde el formato 5 (roguelite) la partida idle antigua no se convierte:
+        // se empieza una administración nueva.
+        Assert.AreEqual(0d, ValorEconomico.DesdeTexto(datos.economia.agoniaTodasLasVidas));
+        Assert.IsNotNull(datos.partida);
+        Assert.IsNotNull(datos.perfil);
         Assert.IsNotNull(datos.prestigio);
         Assert.IsNotNull(datos.gacha.aspectos);
         Assert.IsNotNull(datos.logros);
