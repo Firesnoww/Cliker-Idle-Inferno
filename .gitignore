@@ -97,3 +97,7 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Ajustes locales de Claude Code y cache de Python (propios de cada PC)
+.claude/settings.local.json
+__pycache__/

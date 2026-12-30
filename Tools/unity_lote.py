@@ -8,6 +8,7 @@
 #
 # REQUISITO: el proyecto debe estar CERRADO en el editor de Unity (puede haber
 # otros proyectos abiertos). Tarda entre 1 y 5 minutos segun lo que haya que importar.
+import json
 import os
 import re
 import subprocess
@@ -17,13 +18,41 @@ import xml.etree.ElementTree as ET
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def ruta_unity():
+def version_unity():
     with open(os.path.join(RAIZ, "ProjectSettings", "ProjectVersion.txt"), encoding="utf-8") as f:
-        version = re.search(r"m_EditorVersion: (\S+)", f.read()).group(1)
-    ruta = os.path.join(r"C:\Program Files\Unity\Hub\Editor", version, "Editor", "Unity.exe")
-    if not os.path.exists(ruta):
-        sys.exit("No se encontro Unity " + version + " en " + ruta)
-    return ruta
+        return re.search(r"m_EditorVersion: (\S+)", f.read()).group(1)
+
+
+def ruta_unity():
+    """Busca el Unity.exe de la version del proyecto. No depende de ninguna ruta de un PC concreto.
+
+    Orden: variable de entorno UNITY_EXE (ruta completa a Unity.exe), carpeta de instalacion
+    elegida en Unity Hub, y la carpeta por defecto de Unity Hub en cada disco.
+    """
+    version = version_unity()
+    directa = os.environ.get("UNITY_EXE")
+    if directa and os.path.exists(directa):
+        return directa
+
+    carpetas = []
+    try:
+        with open(os.path.join(os.environ.get("APPDATA", ""), "UnityHub", "secondaryInstallPath.json"), encoding="utf-8") as f:
+            elegida = json.load(f)
+        if isinstance(elegida, str) and elegida:
+            carpetas.append(elegida)
+    except (OSError, ValueError):
+        pass
+    carpetas.append(os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Unity", "Hub", "Editor"))
+    for letra in "CDEFG":
+        carpetas.append(letra + r":\Program Files\Unity\Hub\Editor")
+        carpetas.append(letra + r":\Unity\Hub\Editor")
+
+    for carpeta in carpetas:
+        ruta = os.path.join(carpeta, version, "Editor", "Unity.exe")
+        if os.path.exists(ruta):
+            return ruta
+    sys.exit("No se encontro Unity " + version + ". Instalalo desde Unity Hub (esa version exacta) o indica "
+             "donde esta con la variable de entorno UNITY_EXE (ruta completa a Unity.exe).")
 
 
 def resumen_log(ruta_log, patrones):
