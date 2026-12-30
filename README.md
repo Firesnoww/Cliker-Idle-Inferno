@@ -85,6 +85,8 @@ En Unity, el menú **Cliker** genera la escena, los prefabs base y los catálogo
 | `python Tools/puente.py estado` | Maneja el Unity que ya está abierto (`activar` la primera vez) | Proyecto **abierto** en Unity |
 | `python Tools/simular_partida.py` | Simula una partida para comparar valores de balance | Solo Python |
 
+`unity_lote.py` necesita que Unity tenga una licencia activa en ese PC: abre Unity Hub e inicia sesión antes de usarlo. Si avisa de que no hay licencia, es eso.
+
 Si Unity no está instalado en la carpeta habitual de Unity Hub, indica dónde está con la variable de entorno `UNITY_EXE` (ruta completa a `Unity.exe`).
 
 ## Documentación

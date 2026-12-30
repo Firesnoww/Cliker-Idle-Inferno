@@ -95,6 +95,8 @@ Los resultados de las pruebas quedan en `Logs/resultados_pruebas-*.xml`.
 
 - En un PC nuevo, `verificar_compilacion.py` necesita que Unity haya importado el proyecto una vez (usa `Library/ScriptAssemblies`).
 - Las pruebas pueden dejar modificado `Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset`. Es un efecto secundario: restaurarlo con `git checkout --` antes de hacer commit.
+- `unity_lote.py` termina con código 198 si Unity no tiene licencia activa en ese PC (Unity Hub sin sesión iniciada). No es un fallo del proyecto: lo arregla el autor iniciando sesión en Unity Hub.
+- Tras abrir el proyecto, `ProjectSettings/EditorBuildSettings.asset` puede salir como modificado sin que `git diff` muestre nada: son solo finales de línea.
 - Las pruebas PlayMode guardan en una carpeta temporal (`Gestor_Guardado.CarpetaDePruebas`): no tocan la partida real.
 - Una escena con un ScrollRect que oculta su barra queda marcada como modificada sola; por eso las listas generadas usan barra permanente.
 - Los parches de varias líneas con heredocs en Bash rompen comillas y `\n` en Windows: mejor escribir un `.py` y ejecutarlo.

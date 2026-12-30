@@ -55,6 +55,21 @@ def ruta_unity():
              "donde esta con la variable de entorno UNITY_EXE (ruta completa a Unity.exe).")
 
 
+def proyecto_abierto():
+    """True si Unity tiene este proyecto abierto. Un cierre anormal de Unity deja el archivo de
+    bloqueo huerfano: Unity lo mantiene tomado mientras esta abierto, asi que si se deja abrir
+    para escritura es que no hay nadie usandolo."""
+    bloqueo = os.path.join(RAIZ, "Temp", "UnityLockfile")
+    if not os.path.exists(bloqueo):
+        return False
+    try:
+        with open(bloqueo, "a"):
+            pass
+        return False
+    except OSError:
+        return True
+
+
 def resumen_log(ruta_log, patrones):
     if not os.path.exists(ruta_log):
         print("(no hay log)")
@@ -93,7 +108,7 @@ def main():
 
     modo = sys.argv[1]
 
-    if os.path.exists(os.path.join(RAIZ, "Temp", "UnityLockfile")):
+    if proyecto_abierto():
         sys.exit("El proyecto esta abierto en Unity. Cierralo y vuelve a lanzar esto.")
 
     os.makedirs(os.path.join(RAIZ, "Logs"), exist_ok=True)
@@ -114,8 +129,12 @@ def main():
     codigo = subprocess.run(orden).returncode
     print("Unity termino con codigo %d (log: %s)" % (codigo, os.path.relpath(log, RAIZ)))
 
-    resumen_log(log, [r"error CS\d+", r"^ConstructorCliker:", r"Exception", r"NullReference", r"Aborting batchmode",
+    resumen_log(log, [r"error CS\d+", r"^ConstructorCliker:", r"Exception\b", r"NullReference", r"No valid Unity Editor license", r"Aborting batchmode",
                       r"Scripts have compiler errors", r"is missing the class attribute", r"No script asset"])
+
+    if codigo == 198:
+        print("Unity no tiene una licencia activa en este PC: abre Unity Hub, inicia sesion y comprueba "
+              "en Preferences > Licenses que hay una licencia activa. Despues vuelve a lanzar esto.")
 
     if xml:
         codigo = resumen_pruebas(xml) or codigo
